@@ -387,6 +387,13 @@
     <p class="status-line" id="statusLine">Pick a track, then start. Baseline runs first — 60 quiet seconds, no music.</p>
     <div class="light-state"><span class="swatch" id="swatch" style="background:hsl(172 64% 30%)"></span><span id="lightDesc">Room light: idle — it starts answering once your pulse is locked.</span></div>
 
+    <div class="save-box" id="cohortPanel" hidden>
+      <label style="display:flex; gap:10px; align-items:flex-start">
+        <input type="checkbox" id="cohortConsent" style="margin-top:4px" />
+        <span><b>Cohort consent.</b> I understand this is wellness measurement only, not medical care. My camera video stays on this device. Only aggregate session metrics and a signed outcome receipt may be submitted for LGDA proof reporting. History saving is off in cohort mode.</span>
+      </label>
+    </div>
+
     <div class="controls">
       <button class="btn btn-primary" id="startBtn" type="button">Start the loop</button>
       <button class="btn btn-ghost" id="skipBtn" type="button" hidden>End baseline early</button>
@@ -523,6 +530,11 @@
       <button class="btn btn-ghost" id="againBtn" type="button">Run it again</button>
     </div>
     <p class="dl-status" id="dlStatus" role="status" aria-live="polite"></p>
+    <div class="dl-row" id="cohortActions" hidden>
+      <button class="btn btn-primary" id="submitReceiptBtn" type="button">Submit signed receipt</button>
+      <button class="btn btn-ghost" id="copyAggregateBtn" type="button">Copy aggregate export</button>
+    </div>
+    <p class="dl-status" id="cohortStatus" role="status" aria-live="polite"></p>
     <p class="dl-note">Getting the log out: copying works in this app view — paste it into the chat and the whole timeline can be read from there. File downloads and share sheets are blocked by the app view itself, so those buttons did nothing; “Show log on screen” puts the full text right on this page instead, where you can read it, screenshot it, or select and copy it by hand.</p>
     <div class="log-view" id="logView" hidden>
       <div class="log-view-head">
@@ -2799,6 +2811,7 @@ document.addEventListener("visibilitychange", function(){
   if (document.visibilityState === "visible" && S.stream) requestWakeLock();
 });
 function startSession(){
+  if (typeof cohortMode !== "undefined" && cohortMode && !cohortConsented()){ setStatus("Cohort consent is required before starting.", "err"); return; }
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
     setStatus("This browser can't open a camera here. Try Chrome on Android or Safari/Chrome on desktop.", "err");
     return;
@@ -3440,6 +3453,37 @@ $("tokenClearBtn").addEventListener("click", function(){
 });
 reflectToken();
 
+var cohortMode = /(?:[?&]cohort=1\b)|(?:#cohort\b)/.test(window.location.search + window.location.hash);
+function cohortConsented(){ var el = $("cohortConsent"); return !cohortMode || !!(el && el.checked); }
+function setCohortStatus(msg, cls){ var el = $("cohortStatus"); if (!el) return; el.textContent = msg; el.className = "dl-status" + (cls ? " " + cls : ""); }
+function applyCohortMode(){
+  if (!cohortMode) return;
+  var panel = $("cohortPanel"); if (panel) panel.hidden = false;
+  var actions = $("cohortActions"); if (actions) actions.hidden = false;
+  var saveBox = document.querySelector(".save-box"); if (saveBox) saveBox.hidden = true;
+  var settings = document.getElementById("settings"); if (settings) settings.hidden = true;
+  var start = $("startBtn"); if (start) start.disabled = !cohortConsented();
+  setStatus("Cohort mode: check consent to start. History saving is off; only aggregate metrics and a signed receipt can be submitted.");
+}
+function cohortIbi(phase){ return S.beats.filter(function(b){ return b.phase === phase && b.ms !== null && !b.artifact && !b.repaired; }).map(function(b){ return Math.round(b.ms * 10) / 10; }).slice(0, 20000); }
+function cohortAggregate(){
+  var b = S.baselineStats || {}; var m = S.musicStats || {};
+  return {
+    cohort: true,
+    exported_at: new Date().toISOString(),
+    track_id: selectedTrack,
+    track_title: trackTitle(),
+    baseline_rmssd_ms: b.rmssd == null ? null : Math.round(b.rmssd * 10) / 10,
+    music_rmssd_ms: m.rmssd == null ? null : Math.round(m.rmssd * 10) / 10,
+    rmssd_delta_ms: (b.rmssd == null || m.rmssd == null) ? null : Math.round((m.rmssd - b.rmssd) * 10) / 10,
+    baseline_hr_bpm: b.meanHr == null ? null : b.meanHr,
+    music_hr_bpm: m.meanHr == null ? null : m.meanHr,
+    baseline_clean_seconds: S.cleanCount ? S.cleanCount.baseline : null,
+    music_clean_seconds: S.cleanCount ? S.cleanCount.music : null,
+    receipt: S.cohortReceipt || null,
+    note: "Aggregate cohort export. No name, no video, no History save. Wellness measurement only; not a medical device."
+  };
+}
 function setSaveStatus(msg, cls){
   var el = $("saveStatus");
   el.textContent = msg;
@@ -3447,6 +3491,7 @@ function setSaveStatus(msg, cls){
 }
 function pad2(n){ return ("0" + n).slice(-2); }
 $("saveHistoryBtn").addEventListener("click", function(){
+  if (cohortMode){ setSaveStatus("History saving is off in cohort mode.", "err"); return; }
   var token = getToken();
   if (!token){
     setSaveStatus("No token saved yet — create one free in the Base44 dashboard (Secrets → Personal access tokens), paste it in Settings below, then tap Save again. The log buttons above work either way.", "err");
@@ -3516,6 +3561,36 @@ $("saveHistoryBtn").addEventListener("click", function(){
 $("adaptiveToggle").addEventListener("click", function(){ adaptiveMode = true; syncModeToggles(); setAdaptiveBanner("Adaptive on — after baseline, the room will choose from your live state and its learning."); });
 $("manualToggle").addEventListener("click", function(){ adaptiveMode = false; syncModeToggles(); setAdaptiveBanner("Manual mode — the room will play your pick below: " + trackTitle() + "."); });
 $("groupToggle").addEventListener("click", function(){ groupMode = !groupMode; resetGroupTracks(); syncModeToggles(); renderGroup(); updateGuideVisibility(); });
+var cohortConsentEl = $("cohortConsent");
+if (cohortConsentEl) cohortConsentEl.addEventListener("change", function(){ var start = $("startBtn"); if (start) start.disabled = !cohortConsented(); });
+var submitReceiptBtn = $("submitReceiptBtn");
+if (submitReceiptBtn) submitReceiptBtn.addEventListener("click", function(){
+  if (!cohortConsented()){ setCohortStatus("Consent is required before submitting a receipt.", "err"); return; }
+  var b = S.baselineStats || {}; var m = S.musicStats || {};
+  if (b.rmssd == null || m.rmssd == null){ setCohortStatus("Receipt needs passing baseline and music RMSSD checks first.", "err"); return; }
+  var payload = {
+    session_id: "cohort-" + Date.now(),
+    agent_id: "lgda-room-cohort",
+    track_id: selectedTrack,
+    receipt_kind: "play",
+    started_at: new Date(S.sessionStart || Date.now()).toISOString(),
+    ended_at: new Date().toISOString(),
+    pre: { ibi_ms: cohortIbi("baseline"), rmssd_ms: Math.round(b.rmssd * 10) / 10, source: "rppg" },
+    post: { ibi_ms: cohortIbi("music"), rmssd_ms: Math.round(m.rmssd * 10) / 10, source: "rppg" }
+  };
+  submitReceiptBtn.disabled = true; setCohortStatus("Submitting signed receipt…");
+  fetch("https://lgda-music.fly.dev/verify-session", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
+    .then(function(res){ return res.json().then(function(data){ if (!res.ok) throw new Error("HTTP " + res.status); S.cohortReceipt = data; setCohortStatus("Signed receipt received. Aggregate export now includes it.", "ok"); }); })
+    .catch(function(err){ setCohortStatus("Receipt submission failed: " + (err && err.message ? err.message : "network error"), "err"); })
+    .then(function(){ submitReceiptBtn.disabled = false; });
+});
+var copyAggregateBtn = $("copyAggregateBtn");
+if (copyAggregateBtn) copyAggregateBtn.addEventListener("click", function(){
+  var text = JSON.stringify(cohortAggregate(), null, 2);
+  if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(function(){ setCohortStatus("Aggregate export copied.", "ok"); }).catch(function(){ setCohortStatus("Copy blocked. Use Show log on screen, then copy the aggregate from the session log.", "err"); }); }
+  else setCohortStatus("Clipboard unavailable in this browser.", "err");
+});
+applyCohortMode();
 syncModeToggles();
 renderLearning();
 applyGlow();
