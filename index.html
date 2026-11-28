@@ -3572,7 +3572,7 @@ if (submitReceiptBtn) submitReceiptBtn.addEventListener("click", function(){
     session_id: "cohort-" + Date.now(),
     agent_id: "lgda-room-cohort",
     track_id: selectedTrack,
-    receipt_kind: "play",
+    receipt_kind: "cohort",
     started_at: new Date(S.sessionStart || Date.now()).toISOString(),
     ended_at: new Date().toISOString(),
     pre: { ibi_ms: cohortIbi("baseline"), rmssd_ms: Math.round(b.rmssd * 10) / 10, source: "rppg" },
