@@ -3460,7 +3460,7 @@ function applyCohortMode(){
   if (!cohortMode) return;
   var panel = $("cohortPanel"); if (panel) panel.hidden = false;
   var actions = $("cohortActions"); if (actions) actions.hidden = false;
-  var saveBox = document.querySelector(".save-box"); if (saveBox) saveBox.hidden = true;
+  var saveBox = document.querySelector(".save-box:not(#cohortPanel)"); if (saveBox) saveBox.hidden = true;
   var settings = document.getElementById("settings"); if (settings) settings.hidden = true;
   var start = $("startBtn"); if (start) start.disabled = !cohortConsented();
   setStatus("Cohort mode: check consent to start. History saving is off; only aggregate metrics and a signed receipt can be submitted.");
