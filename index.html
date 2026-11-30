@@ -43,8 +43,9 @@
   #glow{
     position:fixed; inset:0; z-index:0; pointer-events:none;
     background:
-      radial-gradient(120% 90% at 50% 30%, hsl(var(--glow-h) var(--glow-s) calc(var(--glow-l) + 14%) / .85) 0%, transparent 62%),
-      radial-gradient(90% 70% at 50% 115%, hsl(var(--glow-h) var(--glow-s) var(--glow-l) / .55) 0%, transparent 70%),
+      radial-gradient(120% 90% at 50% 30%, hsl(var(--glow-h) var(--glow-s) calc(var(--glow-l) + 16%) / .9) 0%, transparent 62%),
+      radial-gradient(60% 45% at 50% 42%, hsl(var(--glow-h) 85% calc(var(--glow-l) + 22%) / .35) 0%, transparent 70%),
+      radial-gradient(90% 70% at 50% 115%, hsl(var(--glow-h) var(--glow-s) var(--glow-l) / .6) 0%, transparent 70%),
       linear-gradient(180deg, hsl(var(--glow-h) 40% 7%) 0%, #05080a 100%);
     transition:background 1.4s ease;
   }
@@ -215,6 +216,29 @@
   canvas#liveChart{width:100%; height:150px; display:block}
   .chart-legend{display:flex; flex-wrap:wrap; gap:16px; font-family:"IBM Plex Mono",monospace; font-size:.72rem; color:var(--ink-dim); margin-top:8px; letter-spacing:.06em}
   .dot{display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:6px; vertical-align:1px}
+  /* Live instrument deck */
+  .viz-grid{display:grid; grid-template-columns:1.4fr 1fr; gap:10px}
+  .viz-card{border:1px solid var(--line); border-radius:var(--radius); background:rgba(4,10,9,.82); padding:14px 16px; position:relative; overflow:hidden}
+  .viz-card.beat{border-color:hsl(var(--glow-h) 80% 55% / .8)}
+  .viz-card h3{margin:0 0 8px; font-family:"IBM Plex Mono",monospace; font-size:.68rem; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-faint); font-weight:600; display:flex; justify-content:space-between; gap:8px}
+  .viz-card h3 b{color:var(--ink); font-family:Archivo,sans-serif; letter-spacing:.02em; font-size:.85rem; text-transform:none}
+  canvas#vizWave{width:100%; height:130px; display:block}
+  canvas#vizTrend{width:100%; height:130px; display:block}
+  canvas#vizRadar{width:100%; height:190px; display:block}
+  .viz-meta{font-family:"IBM Plex Mono",monospace; font-size:.72rem; color:var(--ink-dim); margin-top:6px; letter-spacing:.04em}
+  .viz-ribbon{display:flex; height:14px; border-radius:7px; overflow:hidden; border:1px solid var(--line); margin-top:10px; background:rgba(255,255,255,.03)}
+  .viz-ribbon i{display:block; height:100%}
+  .gate{margin-top:10px}
+  .gate .g-lab{display:flex; justify-content:space-between; font-family:"IBM Plex Mono",monospace; font-size:.7rem; letter-spacing:.08em; color:var(--ink-dim); text-transform:uppercase}
+  .gate .g-bar{height:8px; border-radius:4px; background:rgba(255,255,255,.06); margin-top:4px; overflow:hidden}
+  .gate .g-bar i{display:block; height:100%; width:0%; background:var(--teal); transition:width .5s ease}
+  .gate.pass .g-bar i{background:var(--teal)} .gate.fail .g-bar i{background:var(--amber)}
+  .proof-card{margin-top:14px; border:1px solid rgba(45,212,191,.5); border-radius:var(--radius); background:linear-gradient(160deg, rgba(45,212,191,.10), rgba(0,0,0,.35)); padding:16px 18px}
+  .proof-card h3{margin:0 0 8px; font-family:"IBM Plex Mono",monospace; font-size:.68rem; letter-spacing:.2em; text-transform:uppercase; color:var(--teal)}
+  .proof-card .pc-row{display:flex; justify-content:space-between; gap:12px; padding:5px 0; border-top:1px solid var(--line); font-size:.92rem}
+  .proof-card .pc-row:first-of-type{border-top:0}
+  .proof-card .pc-row b{font-family:Archivo,sans-serif}
+  @media(max-width:720px){ .viz-grid{grid-template-columns:1fr} canvas#vizRadar{height:170px} }
   /* Summary */
   #summary{display:none}
   #summary.show{display:block}
@@ -470,6 +494,37 @@
     </div>
   </section>
 
+  <section class="block" aria-label="Live instrument">
+    <h2>Live instrument</h2>
+    <p class="hint">The session as an instrument reads it — pulse, trends, state, and the quality gates, all from the live signal. Nothing here is drawn until the signal is real.</p>
+    <div class="viz-grid">
+      <div class="viz-card" id="vizWaveCard">
+        <h3><span>Pulse waveform</span><b id="vizWaveHr">—</b></h3>
+        <canvas id="vizWave" width="1000" height="260"></canvas>
+        <div class="viz-meta" id="vizWaveMeta">Waiting for camera signal…</div>
+      </div>
+      <div class="viz-card">
+        <h3><span>Autonomic state</span><b id="vizStateName">—</b></h3>
+        <canvas id="vizRadar" width="640" height="380"></canvas>
+        <div class="viz-ribbon" id="vizRibbon" aria-hidden="true"></div>
+        <div class="viz-meta" id="vizRibbonMeta">State history appears once readings are clean.</div>
+      </div>
+      <div class="viz-card">
+        <h3><span>HR · RMSSD trend</span><b id="vizTrendNow">—</b></h3>
+        <canvas id="vizTrend" width="1000" height="260"></canvas>
+        <div class="viz-meta"><span class="dot" style="background:#2dd4bf"></span>HR bpm&nbsp;&nbsp;<span class="dot" style="background:#f5b04c"></span>RMSSD ms</div>
+      </div>
+      <div class="viz-card">
+        <h3><span>Track response</span><b id="vizPhase">Ready</b></h3>
+        <div class="viz-meta" id="vizTrack" style="font-size:.85rem; color:var(--ink)">No session running.</div>
+        <div class="gate" id="gateClean"><div class="g-lab"><span>Clean seconds</span><span id="gateCleanV">0 / 55</span></div><div class="g-bar"><i></i></div></div>
+        <div class="gate" id="gateBeats"><div class="g-lab"><span>Usable beats</span><span id="gateBeatsV">0 / 40</span></div><div class="g-bar"><i></i></div></div>
+        <div class="gate" id="gateAgree"><div class="g-lab"><span>Agreement ≤ 10 bpm</span><span id="gateAgreeV">—</span></div><div class="g-bar"><i></i></div></div>
+        <div class="viz-meta" id="vizGateNote">Gates judge each phase: 55 clean seconds, 40 usable beats, methods within 10 bpm.</div>
+      </div>
+    </div>
+  </section>
+
   <section class="block" aria-label="Live timeline">
     <h2>Live timeline</h2>
     <p class="hint">Heart rate and the room light, moving together. This same data is the log you can send yourself at the end.</p>
@@ -512,6 +567,12 @@
       </div>
     </div>
     <div class="delta-line" id="deltaLine">—</div>
+    <div class="proof-card" id="proofCard" hidden>
+      <h3>Proof</h3>
+      <div class="pc-row"><span>Baseline</span><b id="pcBase">—</b></div>
+      <div class="pc-row"><span>Music</span><b id="pcMus">—</b></div>
+      <div class="pc-row"><span>Receipt</span><b id="pcReceipt">Not submitted</b></div>
+    </div>
     <div class="delta-line" id="adaptiveLine" style="margin-top:10px">—</div>
     <div class="delta-line" id="groupSummary" style="margin-top:10px" hidden>—</div>
     <div class="chart-card" style="margin-top:10px">
@@ -1789,8 +1850,10 @@ function beatFlash(){
   S.lastBeatFlash = now;
   var p = $("glowPulse");
   p.style.transition = "none"; p.style.opacity = "0.55";
+  var card = $("vizWaveCard"); if (card) card.classList.add("beat");
   requestAnimationFrame(function(){
     p.style.transition = "opacity .45s ease"; p.style.opacity = "0";
+    setTimeout(function(){ if (card) card.classList.remove("beat"); }, 180);
   });
 }
 
@@ -3061,6 +3124,7 @@ function renderSummary(){
   var beatCount = S.beats.filter(function(x){ return x.ms !== null; }).length;
   $("logMeta").textContent = "Log: " + S.log.length + " one-second entries · " + beatCount + " beat intervals · session " + new Date(S.sessionStart).toLocaleString() + " · stored only in this browser until you send it out with the buttons above.";
   drawChart($("fullChart"), S.log, true);
+  renderProofCard(); renderViz();
 }
 
 /* ---------------- Charts ---------------- */
@@ -3137,6 +3201,7 @@ setInterval(function(){
   var light = applyGlow();
   renderReadouts();
   renderFaceState();
+  renderViz();
 
   var now = Date.now();
   var elapsed = Math.floor((now - S.sessionStart) / 1000);
@@ -3268,6 +3333,170 @@ setInterval(function(){
     drawChart($("liveChart"), S.log, false);
   }
 }, 500);
+
+/* ---------------- Live instrument deck ----------------
+   Studio-grade visualization of the real session signals only:
+   the POS pulse waveform with detected beats, HR/RMSSD trends from
+   the one-second log, the autonomic-state radar + history ribbon,
+   and live quality-gate progress for the running phase. Idle and
+   no-signal states say so plainly; nothing is drawn from invented
+   data. */
+var VIZ_STATE_COLORS = { "deeply calm":"#a78bfa", "steady":"#2dd4bf", "settling":"#38bdf8", "activated":"#f5b04c" };
+function vizCtx(id){ var c = $(id); return c ? c.getContext("2d") : null; }
+function vizWaiting(ctx, W, H, msg){
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = "rgba(238,242,240,.35)";
+  ctx.font = "600 26px 'IBM Plex Mono', monospace";
+  ctx.textAlign = "center";
+  ctx.fillText(msg, W/2, H/2);
+  ctx.textAlign = "left";
+}
+function drawVizWave(){
+  var c = $("vizWave"); if (!c) return;
+  var ctx = c.getContext("2d"), W = c.width, H = c.height;
+  var prep = (S.phase !== "idle") ? prepSignal(12000) : null;
+  if (!prep || !prep.sig || prep.sig.length < 30){
+    vizWaiting(ctx, W, H, "WAITING FOR SIGNAL");
+    $("vizWaveMeta").textContent = "Waiting for camera signal…";
+    $("vizWaveHr").textContent = "—";
+    return;
+  }
+  var sig = prep.sig, n = sig.length, max = 0;
+  for (var i = 0; i < n; i++) max = Math.max(max, Math.abs(sig[i]));
+  if (!(max > 0)) max = 1;
+  ctx.clearRect(0, 0, W, H);
+  ctx.strokeStyle = "rgba(238,242,240,.08)"; ctx.lineWidth = 1;
+  for (var g = 1; g < 4; g++){ ctx.beginPath(); ctx.moveTo(0, H*g/4); ctx.lineTo(W, H*g/4); ctx.stroke(); }
+  ctx.strokeStyle = "#2dd4bf"; ctx.lineWidth = 3; ctx.beginPath();
+  for (var x = 0; x < n; x++){
+    var px = x / (n - 1) * W, py = H/2 - (sig[x] / max) * (H/2 - 14);
+    if (x === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.stroke();
+  var winMs = 12000, beatsShown = 0;
+  S.beats.forEach(function(b){
+    if (b.t < prep.t0 || b.t > prep.t0 + winMs) return;
+    var bx = (b.t - prep.t0) / winMs * W;
+    ctx.fillStyle = b.artifact ? "rgba(240,133,122,.7)" : (b.repaired ? "rgba(245,176,76,.9)" : "#eef2f0");
+    ctx.beginPath(); ctx.arc(bx, 18, b.artifact ? 4 : 6, 0, Math.PI*2); ctx.fill();
+    beatsShown++;
+  });
+  ctx.fillStyle = "rgba(240,133,122,.5)";
+  for (var j = 0; j < n; j++){ if (prep.bad[j]) ctx.fillRect(j / (n - 1) * W, H - 8, 2, 8); }
+  $("vizWaveHr").textContent = S.hr !== null ? S.hr + " bpm" : "—";
+  $("vizWaveMeta").textContent = beatsShown + " beats in window · white = measured · amber = repaired · red = rejected";
+}
+function drawVizTrend(){
+  var c = $("vizTrend"); if (!c) return;
+  var ctx = c.getContext("2d"), W = c.width, H = c.height;
+  var hrs = [], rms = [];
+  S.log.forEach(function(e){ if (e.hr_bpm !== null && e.hr_bpm !== undefined) hrs.push(e.hr_bpm); if (e.rmssd_ms !== null && e.rmssd_ms !== undefined) rms.push(e.rmssd_ms); });
+  if (hrs.length < 2 && rms.length < 2){ vizWaiting(ctx, W, H, "TREND BUILDS WITH CLEAN SECONDS"); $("vizTrendNow").textContent = "—"; return; }
+  ctx.clearRect(0, 0, W, H);
+  ctx.strokeStyle = "rgba(238,242,240,.08)"; ctx.lineWidth = 1;
+  for (var g = 1; g < 4; g++){ ctx.beginPath(); ctx.moveTo(0, H*g/4); ctx.lineTo(W, H*g/4); ctx.stroke(); }
+  function line(vals, color){
+    if (vals.length < 2) return;
+    var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+    if (hi - lo < 1){ hi += 1; lo -= 1; }
+    ctx.strokeStyle = color; ctx.lineWidth = 3; ctx.beginPath();
+    vals.forEach(function(v, i){
+      var px = i / (vals.length - 1) * W, py = H - 12 - (v - lo) / (hi - lo) * (H - 24);
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    });
+    ctx.stroke();
+  }
+  line(hrs, "#2dd4bf"); line(rms, "#f5b04c");
+  var musIdx = -1;
+  for (var k = 0; k < S.log.length; k++){ if (S.log[k].phase === "music"){ musIdx = k; break; } }
+  if (musIdx > 0 && S.log.length > 1){
+    var mx = musIdx / (S.log.length - 1) * W;
+    ctx.strokeStyle = "rgba(126,141,136,.8)"; ctx.setLineDash([6, 6]);
+    ctx.beginPath(); ctx.moveTo(mx, 0); ctx.lineTo(mx, H); ctx.stroke(); ctx.setLineDash([]);
+  }
+  $("vizTrendNow").textContent = (S.hr !== null ? S.hr + " bpm" : "—") + " · " + (S.rmssdRun !== null ? Math.round(S.rmssdRun) + " ms" : "—");
+}
+function drawVizRadar(){
+  var c = $("vizRadar"); if (!c) return;
+  var ctx = c.getContext("2d"), W = c.width, H = c.height;
+  var st = S.autonomicState;
+  $("vizStateName").textContent = st ? capState(st) : "—";
+  var cx = W/2, cy = H/2, R = Math.min(W, H)/2 - 34;
+  ctx.clearRect(0, 0, W, H);
+  ctx.strokeStyle = "rgba(238,242,240,.12)"; ctx.lineWidth = 1;
+  [1, .66, .33].forEach(function(f){ ctx.beginPath(); ctx.arc(cx, cy, R*f, 0, Math.PI*2); ctx.stroke(); });
+  var axes = [
+    { lab:"ACTIVATION", v: S.hr !== null ? Math.max(0, Math.min(1, S.activation || 0)) : null },
+    { lab:"CALM (RMSSD)", v: S.rmssdRun !== null ? Math.max(0, Math.min(1, (S.rmssdRun - 35) / (230 - 35))) : null },
+    { lab:"BREATHING", v: S.breathRate !== null && S.breathRate !== undefined ? Math.max(0, Math.min(1, 1 - (S.breathRate - 6) / (24 - 6))) : null },
+    { lab:"SIGNAL", v: S.hr !== null ? Math.max(0, Math.min(1, (S.quality || 0) / 100)) : null }
+  ];
+  ctx.font = "600 17px 'IBM Plex Mono', monospace"; ctx.fillStyle = "rgba(174,187,182,.9)"; ctx.textAlign = "center";
+  axes.forEach(function(a, i){
+    var ang = -Math.PI/2 + i * Math.PI/2;
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(ang)*R, cy + Math.sin(ang)*R); ctx.stroke();
+    ctx.fillText(a.lab, cx + Math.cos(ang)*(R + 22), cy + Math.sin(ang)*(R + 22) + 6);
+  });
+  var any = axes.some(function(a){ return a.v !== null; });
+  if (!any){ vizWaiting(ctx, W, H, "STATE WAITS FOR CLEAN READINGS"); }
+  else {
+    ctx.beginPath();
+    axes.forEach(function(a, i){
+      var ang = -Math.PI/2 + i * Math.PI/2, r = (a.v === null ? 0 : a.v) * R;
+      var px = cx + Math.cos(ang)*r, py = cy + Math.sin(ang)*r;
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    });
+    ctx.closePath();
+    var col = VIZ_STATE_COLORS[st] || "#2dd4bf";
+    ctx.fillStyle = col + "33"; ctx.fill();
+    ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.stroke();
+  }
+  ctx.textAlign = "left";
+  var rib = $("vizRibbon");
+  if (rib){
+    var segs = [];
+    S.log.forEach(function(e){
+      if (!e.autonomic_state) return;
+      if (segs.length && segs[segs.length-1].s === e.autonomic_state) segs[segs.length-1].n++;
+      else segs.push({ s: e.autonomic_state, n: 1 });
+    });
+    var total = segs.reduce(function(a, x){ return a + x.n; }, 0);
+    rib.innerHTML = total ? segs.map(function(x){ return '<i style="width:' + (x.n/total*100) + '%; background:' + (VIZ_STATE_COLORS[x.s] || "#7e8d88") + '"></i>'; }).join("") : "";
+    $("vizRibbonMeta").textContent = total ? ("State history: " + segs.map(function(x){ return capState(x.s) + " " + x.n + "s"; }).join(" · ")) : "State history appears once readings are clean.";
+  }
+}
+function setGate(id, valId, frac, text, pass){
+  var g = $(id); if (!g) return;
+  g.querySelector(".g-bar i").style.width = Math.max(0, Math.min(100, frac * 100)) + "%";
+  $(valId).textContent = text;
+  g.className = "gate " + (pass ? "pass" : "fail");
+}
+function drawVizTrack(){
+  var phase = S.phase;
+  $("vizPhase").textContent = phase === "baseline" ? "Baseline" : (phase === "music" ? "Music" : (phase === "aligning" ? "Aligning" : (phase === "done" ? "Complete" : "Ready")));
+  $("vizTrack").textContent = phase === "music" ? trackTitle() : (phase === "baseline" ? "Silence — baseline first. Music: " + trackTitle() : "No session running.");
+  var stats = null;
+  if (phase === "baseline" || phase === "music") stats = phaseStats(phase);
+  else if (S.musicStats) stats = S.musicStats;
+  else if (S.baselineStats) stats = S.baselineStats;
+  if (!stats){ setGate("gateClean", "gateCleanV", 0, "0 / 55", false); setGate("gateBeats", "gateBeatsV", 0, "0 / 40", false); setGate("gateAgree", "gateAgreeV", 0, "—", false); return; }
+  var ch = stats.checks;
+  setGate("gateClean", "gateCleanV", ch.clean_seconds / 55, ch.clean_seconds + " / 55", ch.clean_seconds >= 55);
+  setGate("gateBeats", "gateBeatsV", ch.beats / 40, ch.beats + " / 40", ch.beats >= 40);
+  var diff = ch.peak_vs_fft_mean_diff_bpm;
+  setGate("gateAgree", "gateAgreeV", diff === null ? 0 : Math.max(0, 1 - diff / 20), diff === null ? "—" : diff + " bpm", diff !== null && diff <= 10);
+  $("vizGateNote").textContent = stats.pass ? "Gates pass — this phase's numbers stand." : "Gates not yet met — numbers stay withheld until they are.";
+}
+function renderViz(){ drawVizWave(); drawVizTrend(); drawVizRadar(); drawVizTrack(); }
+function renderProofCard(){
+  var card = $("proofCard"); if (!card) return;
+  var b = S.baselineStats, m = S.musicStats;
+  if (!b && !m){ card.hidden = true; return; }
+  card.hidden = false;
+  $("pcBase").textContent = b ? (b.pass ? "RMSSD " + Math.round(b.rmssd) + " ms · HR " + b.meanHr : "Withheld — gates not met") : "—";
+  $("pcMus").textContent = m ? (m.pass ? "RMSSD " + Math.round(m.rmssd) + " ms · HR " + m.meanHr : "Withheld — gates not met") : "—";
+  $("pcReceipt").textContent = S.cohortReceipt ? "Signed receipt received" : "Not submitted";
+}
 
 /* ---------------- Events ---------------- */
 $("startBtn").addEventListener("click", startSession);
@@ -3601,7 +3830,7 @@ if (submitReceiptBtn) submitReceiptBtn.addEventListener("click", function(){
   };
   submitReceiptBtn.disabled = true; setCohortStatus("Submitting signed receipt…");
   fetch("https://lgda-music.fly.dev/verify-session", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
-    .then(function(res){ return res.json().then(function(data){ if (!res.ok) throw new Error("HTTP " + res.status); S.cohortReceipt = data; setCohortStatus("Signed receipt received. Aggregate export now includes it.", "ok"); }); })
+    .then(function(res){ return res.json().then(function(data){ if (!res.ok) throw new Error("HTTP " + res.status); S.cohortReceipt = data; renderProofCard(); setCohortStatus("Signed receipt received. Aggregate export now includes it.", "ok"); }); })
     .catch(function(err){ setCohortStatus("Receipt submission failed: " + (err && err.message ? err.message : "network error"), "err"); })
     .then(function(){ submitReceiptBtn.disabled = false; });
 });
@@ -3617,6 +3846,7 @@ renderLearning();
 applyGlow();
 reflectSelection();
 drawChart($("liveChart"), [], false);
+renderViz();
 })();
 </script>
 </body>
