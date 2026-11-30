@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>LGDA Proof Index — measured sessions, signed receipts</title>
+<meta name="description" content="Public proof index for LGDA Technologies: signed session receipts, quality gates, and aggregate counts. No session is listed without a signed receipt.">
+<style>body{font-family:system-ui,sans-serif;background:#0b0f14;color:#e8eef4;margin:0;padding:2rem;line-height:1.55}main{max-width:760px;margin:auto}h1{font-size:1.6rem}.card{background:#121a23;border:1px solid #22303f;border-radius:12px;padding:1rem 1.2rem;margin:1rem 0}code{color:#9fd8ff}a{color:#9fd8ff}.muted{color:#93a5b5}</style>
+</head><body><main>
+<h1>LGDA Proof Index</h1>
+<p>Every LGDA session ends in an Ed25519-signed receipt. This page
+aggregates only real, receipt-backed sessions. Internal credit plays
+are never counted here, and no session is listed without a signed
+receipt.</p>
+<div class="card"><h2>Aggregate counts</h2>
+<ul>
+<li>Completed outside sessions: <strong>Usable</strong></li>
+<li>Usable sessions (quality gate passed): <strong>Clean s (baseline)</strong></li>
+<li>Receipt coverage (signed / completed): <strong>—</strong></li>
+<li>External sales: counted on-chain separately; credit plays are not sales.</li>
+</ul>
+<p class="muted">Targets: 5 usable sessions = smoke test, 10 = first
+reportable cohort, 20 = pilot-grade evidence. Fewer than 5 usable
+sessions is never reported as a cohort finding.</p></div>
+<div class="card"><h2>Quality gate</h2>
+<p>A phase is usable only with at least 55 clean seconds, at least 40
+usable beats, and beat-vs-frequency agreement within 10 bpm.
+Withheld phases are recorded with their reason and are never reported
+as a null result.</p></div>
+<div class="card"><h2>Receipt kinds</h2>
+<ul>
+<li><code>purchase</code> — proof of license for an owned track or album.</li>
+<li><code>play</code> — $0.05 session-play outcome receipt; no ownership, no license.</li>
+<li><code>cohort</code> — unpaid measurement receipt; states no payment was made.</li>
+</ul>
+<p>Verify any receipt with <code>POST https://lgda-music.fly.dev/verify-session</code>
+or the <code>verify_session</code> MCP tool. Every receipt carries a
+<code>next_action</code> relay: repeat session, ownership upgrade,
+cohort invite, pilot scope, and this index.</p></div>
+<div class="card"><h2>Run a session</h2>
+<p><a href="https://lgda-technologies.github.io/lgda-room/?cohort=1">Cohort room</a> ·
+<a href="https://lgda-music.fly.dev/catalog">Catalog</a> ·
+<a href="https://lgda-music.fly.dev/.well-known/x402">x402 manifest</a></p>
+<p class="muted">Wellness music with measured evidence. Not a medical
+device; no treatment claims are made.</p></div>
+</main></body></html>
