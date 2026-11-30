@@ -3466,6 +3466,24 @@ function applyCohortMode(){
   setStatus("Cohort mode: check consent to start. History saving is off; only aggregate metrics and a signed receipt can be submitted.");
 }
 function cohortIbi(phase){ return S.beats.filter(function(b){ return b.phase === phase && b.ms !== null && !b.artifact && !b.repaired; }).map(function(b){ return Math.round(b.ms * 10) / 10; }).slice(0, 20000); }
+function cohortQuality(st){
+  var c = st && st.checks ? st.checks : {};
+  function val(v){ return v === undefined ? null : v; }
+  return {
+    clean_seconds: val(c.clean_seconds),
+    total_seconds: val(c.total_seconds),
+    usable_beats: val(c.beats),
+    beats_rejected: val(c.beats_rejected),
+    beats_repaired: val(c.beats_repaired),
+    mean_quality: val(c.mean_quality),
+    peak_vs_fft_mean_diff_bpm: val(c.peak_vs_fft_mean_diff_bpm),
+    consistent_fraction: val(c.consistent_fraction),
+    hr_drift_bpm: val(c.hr_drift_bpm),
+    unstable: val(c.unstable),
+    pass: !!(st && st.pass),
+    fail_reason: st && st.failReason ? st.failReason : null
+  };
+}
 function cohortAggregate(){
   var b = S.baselineStats || {}; var m = S.musicStats || {};
   return {
@@ -3480,6 +3498,9 @@ function cohortAggregate(){
     music_hr_bpm: m.meanHr == null ? null : m.meanHr,
     baseline_clean_seconds: S.cleanCount ? S.cleanCount.baseline : null,
     music_clean_seconds: S.cleanCount ? S.cleanCount.music : null,
+    quality_gate: { clean_seconds_min: 55, usable_beats_min: 40, agreement_max_bpm: 10 },
+    baseline_quality: cohortQuality(S.baselineStats),
+    music_quality: cohortQuality(S.musicStats),
     receipt: S.cohortReceipt || null,
     note: "Aggregate cohort export. No name, no video, no History save. Wellness measurement only; not a medical device."
   };
