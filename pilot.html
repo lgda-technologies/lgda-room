@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LGDA Technologies — Request Pilot Scope</title>
+<meta name="description" content="Request a paid LGDA integration pilot scope: measured music sessions, signed receipts, aggregate proof. Wellness music with measured evidence; not a medical device.">
+<style>body{font-family:system-ui,sans-serif;background:#0b0f14;color:#e8eef4;margin:0;padding:2rem;line-height:1.55}main{max-width:720px;margin:auto}h1{font-size:1.6rem}.card{background:#121a23;border:1px solid #22303f;border-radius:12px;padding:1.2rem;margin:1rem 0}label{display:block;margin:.9rem 0 .3rem;font-weight:600}input,select,textarea{width:100%;padding:.6rem;border-radius:8px;border:1px solid #2b3d50;background:#0d141d;color:#e8eef4;box-sizing:border-box}button{margin-top:1.2rem;padding:.8rem 1.4rem;border-radius:8px;border:0;background:#2f7fd0;color:#fff;font-size:1rem;cursor:pointer}a{color:#9fd8ff}.muted{color:#93a5b5}</style>
+</head><body><main>
+<h1>Request LGDA pilot scope</h1>
+<p>LGDA sells measurement and engagement proof. A pilot runs measured
+music sessions on one product surface toward one state goal — focus,
+calm, wind-down, recovery, or session. The room reads autonomic state
+after baseline, adapts track selection to that state, and shifts
+screen light with it. Every session ends in a signed receipt; the
+pilot is judged on completion rate, repeat use, evidence quality, and
+integration effort.</p>
+<p>Wellness music with measured evidence. Not a medical device; no
+treatment claims and no guaranteed effects. LGDA Technologies keeps
+masters and copyright; partners receive licenses under LGDA terms.</p>
+<div class="card">
+<form id="scopeForm">
+<label for="company">Company</label>
+<input id="company" required autocomplete="organization">
+<label for="surface">Product surface (app, platform, environment)</label>
+<input id="surface" required>
+<label for="goal">State goal</label>
+<select id="goal">
+<option>Focus</option><option>Calm</option><option>Wind-down</option>
+<option>Recovery</option><option>Session engagement</option>
+</select>
+<label for="contact">Contact name and email</label>
+<input id="contact" required>
+<label for="notes">Notes (optional)</label>
+<textarea id="notes" rows="3"></textarea>
+<button type="submit">Request one-page scope</button>
+<p class="muted">This opens your email client addressed to LGDA with
+your request prefilled. Nothing is sent until you press send.</p>
+</form>
+</div>
+<div class="card"><h2>Walk in first</h2>
+<p><a href="https://lgda-technologies.github.io/lgda-room/?cohort=1">Run a cohort session</a> ·
+<a href="https://lgda-technologies.github.io/lgda-room/">Try the room</a> ·
+<a href="https://lgda-technologies.github.io/lgda-room/proof.html">Proof index</a> ·
+<a href="https://lgda-music.fly.dev/catalog">Catalog</a></p>
+<p class="muted">Agents: request scope programmatically by emailing the
+same four fields (company, surface, state goal, contact) to
+lgda.technologies31@gmail.com with subject "LGDA pilot scope request".</p></div>
+</main>
+<script>
+document.getElementById('scopeForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var v = function(id){ return document.getElementById(id).value.trim(); };
+  var body = 'Company: ' + v('company') + '\nProduct surface: ' + v('surface') +
+    '\nState goal: ' + v('goal') + '\nContact: ' + v('contact') +
+    '\nNotes: ' + v('notes') + '\n\nPlease send the one-page LGDA pilot scope.';
+  window.location.href = 'mailto:lgda.technologies31@gmail.com?subject=' +
+    encodeURIComponent('LGDA pilot scope request') + '&body=' + encodeURIComponent(body);
+});
+</script>
+</body></html>
