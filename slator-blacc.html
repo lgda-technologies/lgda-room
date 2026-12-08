@@ -6,53 +6,61 @@
 <title>Slator Blacc — The Sound of the LGDA System</title>
 <meta name="description" content="Slator Blacc is the sound of the LGDA system. 27 tracks. 9 albums. One life, told in order. The music plays while the system measures your state — and logs the proof.">
 <style>
-  :root { --bg:#0b0b0d; --panel:#141419; --ink:#f2f0ea; --muted:#a9a7a0; --line:#2a2a31; --accent:#e8e4d8; }
+  /* SLATOR BLACC — BLACK AND WHITE BRUTALIST. Monochrome only: black, white, grey. No color. */
+  :root { --bg:#000; --panel:#0a0a0a; --ink:#fff; --muted:#9a9a9a; --dim:#666; --line:#fff; }
   * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font-family:Georgia, 'Times New Roman', serif; line-height:1.6; }
-  a { color:var(--accent); }
-  .wrap { max-width:760px; margin:0 auto; padding:0 20px; }
-  header.hero { min-height:88vh; display:flex; flex-direction:column; justify-content:center; background:linear-gradient(180deg,#101014 0%,#0b0b0d 100%); border-bottom:1px solid var(--line); }
-  header.hero h1 { font-size:clamp(2.4rem,7vw,4rem); line-height:1.08; margin:0 0 1rem; font-weight:400; }
-  header.hero p.sub { font-size:1.25rem; color:var(--muted); max-width:34em; margin:0 0 2rem; }
-  .btnrow { display:flex; flex-wrap:wrap; gap:12px; }
-  .btn { display:inline-block; padding:14px 26px; border:1px solid var(--accent); color:var(--ink); text-decoration:none; font-family:system-ui,-apple-system,sans-serif; font-size:1rem; letter-spacing:.02em; }
-  .btn.solid { background:var(--accent); color:#0b0b0d; }
-  section { padding:64px 0; border-bottom:1px solid var(--line); }
-  h2 { font-size:clamp(1.6rem,4vw,2.2rem); font-weight:400; margin:0 0 .5rem; line-height:1.2; }
-  .subline { color:var(--muted); font-size:1.1rem; margin:0 0 2rem; }
-  .through { font-size:1.15rem; margin:0 0 2.5rem; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:16px; }
-  .card { background:var(--panel); border:1px solid var(--line); padding:20px; }
-  .card h3 { margin:0 0 .25rem; font-size:1.2rem; font-weight:400; }
-  .card .meta { color:var(--muted); font-family:system-ui,-apple-system,sans-serif; font-size:.85rem; margin:0 0 .75rem; }
-  .card .arc { margin:0 0 1rem; font-size:.98rem; }
-  .card .links { font-family:system-ui,-apple-system,sans-serif; font-size:.9rem; }
-  .card .links a { display:block; margin-top:6px; }
-  details { margin-top:12px; border-top:1px solid var(--line); padding-top:12px; }
-  details summary { cursor:pointer; font-family:system-ui,-apple-system,sans-serif; font-size:.9rem; color:var(--accent); }
-  details ul { list-style:none; padding:0; margin:12px 0 0; }
-  details li { display:flex; justify-content:space-between; gap:12px; padding:8px 0; border-top:1px solid var(--line); font-size:.95rem; }
-  details li .dur { color:var(--muted); font-family:system-ui,-apple-system,sans-serif; font-size:.85rem; white-space:nowrap; }
-  details li a { font-family:system-ui,-apple-system,sans-serif; font-size:.85rem; white-space:nowrap; }
-  .standouts { margin-top:2.5rem; color:var(--muted); }
-  .standouts strong { color:var(--ink); font-weight:400; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Helvetica Neue", Helvetica, Arial, system-ui, sans-serif; line-height:1.5; }
+  a { color:var(--ink); }
+  .wrap { max-width:1020px; margin:0 auto; padding:0 20px; }
+  main { counter-reset:sec; }
+  header.hero { min-height:100vh; display:flex; flex-direction:column; justify-content:center; background:#000; border-bottom:4px solid var(--line); }
+  header.hero h1 { font-size:clamp(3rem,10vw,7.5rem); line-height:.92; margin:0 0 1.5rem; font-weight:900; text-transform:uppercase; letter-spacing:-.02em; }
+  header.hero p.sub { font-size:1.25rem; color:var(--muted); max-width:34em; margin:0 0 2.5rem; }
+  .btnrow { display:flex; flex-wrap:wrap; gap:0; }
+  .btn { display:inline-block; padding:16px 28px; border:2px solid var(--ink); color:var(--ink); text-decoration:none; font-family:"IBM Plex Mono", ui-monospace, monospace; font-size:.95rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; border-radius:0; }
+  .btn + .btn { border-left:0; }
+  .btn.solid { background:var(--ink); color:#000; }
+  section { padding:72px 0; border-bottom:3px solid var(--line); }
+  section h2 { counter-increment:sec; font-size:clamp(2rem,5vw,3.4rem); font-weight:900; text-transform:uppercase; letter-spacing:-.02em; margin:0 0 .75rem; line-height:1; }
+  section h2::before { content:"0" counter(sec) " / "; font-family:"IBM Plex Mono", ui-monospace, monospace; font-size:.85rem; font-weight:600; letter-spacing:.18em; color:var(--dim); vertical-align:.9em; margin-right:.5em; }
+  .subline { color:var(--muted); font-size:1.15rem; margin:0 0 2rem; max-width:52em; }
+  .through { font-size:clamp(1.2rem,3vw,1.8rem); font-weight:900; text-transform:uppercase; letter-spacing:-.01em; line-height:1.25; margin:0 0 2.5rem; padding:20px 0; border-top:3px solid var(--line); border-bottom:3px solid var(--line); }
+  .through strong { font-weight:900; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:0; border:2px solid var(--line); }
+  .card { background:var(--panel); border:1px solid var(--line); padding:24px; }
+  .card h3 { margin:0 0 .5rem; font-size:1.35rem; font-weight:900; text-transform:uppercase; letter-spacing:-.01em; line-height:1.1; }
+  .card .meta { color:var(--muted); font-family:"IBM Plex Mono", ui-monospace, monospace; font-size:.8rem; letter-spacing:.1em; text-transform:uppercase; margin:0 0 1rem; }
+  .card .arc { margin:0 0 1.25rem; font-size:1rem; }
+  .card .links { font-family:"IBM Plex Mono", ui-monospace, monospace; font-size:.85rem; text-transform:uppercase; letter-spacing:.05em; }
+  .card .links a { display:block; margin-top:8px; text-decoration-thickness:2px; text-underline-offset:3px; }
+  details { margin-top:16px; border-top:2px solid var(--line); padding-top:14px; }
+  details summary { cursor:pointer; font-family:"IBM Plex Mono", ui-monospace, monospace; font-size:.85rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--ink); }
+  details ul { list-style:none; padding:0; margin:14px 0 0; }
+  details li { display:flex; justify-content:space-between; gap:12px; padding:10px 0; border-top:1px solid var(--dim); font-size:.98rem; }
+  details li .dur { color:var(--muted); font-family:"IBM Plex Mono", ui-monospace, monospace; font-size:.85rem; white-space:nowrap; }
+  details li a { font-family:"IBM Plex Mono", ui-monospace, monospace; font-size:.8rem; text-transform:uppercase; white-space:nowrap; }
+  .standouts { margin-top:2.5rem; color:var(--muted); border:2px solid var(--line); padding:20px 24px; }
+  .standouts strong { color:var(--ink); font-weight:700; }
   .steps { list-style:none; padding:0; margin:0 0 2rem; counter-reset:step; }
-  .steps li { counter-increment:step; padding:14px 0 14px 52px; position:relative; border-top:1px solid var(--line); }
-  .steps li::before { content:counter(step); position:absolute; left:0; top:14px; width:34px; height:34px; border:1px solid var(--accent); border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:system-ui,-apple-system,sans-serif; font-size:.9rem; }
+  .steps li { counter-increment:step; padding:18px 0 18px 64px; position:relative; border-top:2px solid var(--line); font-size:1.1rem; font-weight:700; }
+  .steps li::before { content:counter(step); position:absolute; left:0; top:14px; width:40px; height:40px; border:2px solid var(--ink); border-radius:0; display:flex; align-items:center; justify-content:center; font-family:"IBM Plex Mono", ui-monospace, monospace; font-size:1rem; font-weight:600; }
   .note { color:var(--muted); font-size:.95rem; }
-  .prices { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:0 0 2rem; }
+  .prices { display:grid; grid-template-columns:1fr 1fr; gap:0; margin:0 0 2rem; border:2px solid var(--line); }
   @media (max-width:560px){ .prices { grid-template-columns:1fr; } }
-  .price { background:var(--panel); border:1px solid var(--line); padding:24px; text-align:center; }
-  .price .amount { font-size:2rem; margin:.25rem 0; }
-  .price h3 { margin:0; font-weight:400; }
-  .price p { margin:0; color:var(--muted); font-size:.95rem; }
+  .price { background:var(--ink); color:#000; border:1px solid var(--ink); padding:28px; text-align:left; }
+  .price .amount { font-size:2.6rem; font-weight:900; margin:.25rem 0; letter-spacing:-.02em; }
+  .price h3 { margin:0; font-weight:900; text-transform:uppercase; font-size:1rem; letter-spacing:.1em; }
+  .price p { margin:0; color:#333; font-size:.95rem; }
   .license { color:var(--muted); font-size:.95rem; }
-  .empty { background:var(--panel); border:1px solid var(--line); padding:28px; text-align:center; }
-  .empty h3 { margin:0 0 .75rem; font-size:1.4rem; font-weight:400; }
-  .empty p { color:var(--muted); margin:0 0 1.5rem; }
-  footer { padding:48px 0 64px; color:var(--muted); font-size:.95rem; }
-  footer nav { margin-top:1rem; font-family:system-ui,-apple-system,sans-serif; font-size:.9rem; }
-  footer nav a { margin-right:18px; }
+  .empty { background:var(--ink); color:#000; border:3px solid var(--ink); padding:36px 28px; text-align:center; }
+  .empty h3 { margin:0 0 .75rem; font-size:1.6rem; font-weight:900; text-transform:uppercase; letter-spacing:-.01em; }
+  .empty p { color:#333; margin:0 0 1.75rem; }
+  .empty .btn { border-color:#000; color:#000; }
+  .empty .btn.solid { background:#000; color:#fff; }
+  footer { padding:56px 0 72px; color:var(--muted); font-size:.95rem; border-top:4px solid var(--line); }
+  footer nav { margin-top:1.25rem; font-family:"IBM Plex Mono", ui-monospace, monospace; font-size:.85rem; letter-spacing:.08em; text-transform:uppercase; }
+  footer nav a { margin-right:22px; text-decoration-thickness:2px; text-underline-offset:3px; }
+
 </style>
 </head>
 <body>
