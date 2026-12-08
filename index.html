@@ -19,22 +19,22 @@
 <style>
   :root{
     color-scheme: dark;
-    --ink:#eef2f0;
-    --ink-dim:#aebbb6;
-    --ink-faint:#7e8d88;
-    --panel:rgba(10,14,13,.72);
-    --panel-solid:#0c1110;
-    --line:rgba(238,242,240,.14);
-    --teal:#2dd4bf;
-    --amber:#f5b04c;
-    --danger:#f0857a;
-    --glow-h:172; --glow-s:64%; --glow-l:16%;
-    --radius:18px;
+    --ink:#ffffff;
+    --ink-dim:#a3a3a3;
+    --ink-faint:#6e6e6e;
+    --panel:rgba(255,255,255,.04);
+    --panel-solid:#0a0a0a;
+    --line:rgba(255,255,255,.30);
+    --teal:#ffffff;
+    --amber:#b5b5b5;
+    --danger:#ffffff;
+    --glow-h:0; --glow-s:0%; --glow-l:16%;
+    --radius:0;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
-    margin:0; background:#05080a; color:var(--ink);
+    margin:0; background:#000000; color:var(--ink);
     font-family:Inter,system-ui,sans-serif; font-size:16px; line-height:1.55;
     -webkit-font-smoothing:antialiased;
   }
@@ -46,7 +46,7 @@
       radial-gradient(120% 90% at 50% 30%, hsl(var(--glow-h) var(--glow-s) calc(var(--glow-l) + 16%) / .9) 0%, transparent 62%),
       radial-gradient(60% 45% at 50% 42%, hsl(var(--glow-h) 85% calc(var(--glow-l) + 22%) / .35) 0%, transparent 70%),
       radial-gradient(90% 70% at 50% 115%, hsl(var(--glow-h) var(--glow-s) var(--glow-l) / .6) 0%, transparent 70%),
-      linear-gradient(180deg, hsl(var(--glow-h) 40% 7%) 0%, #05080a 100%);
+      linear-gradient(180deg, hsl(var(--glow-h) 40% 7%) 0%, #000000 100%);
     transition:background 1.4s ease;
   }
   #glowPulse{
@@ -59,10 +59,10 @@
   .brand{font-family:Archivo,sans-serif; font-weight:800; letter-spacing:.14em; font-size:.8rem; text-transform:uppercase}
   .brand small{display:block; letter-spacing:.22em; font-weight:600; color:var(--ink-dim); font-size:.62rem; margin-top:3px}
   .top-actions{display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:flex-end}
-  a.app-link{color:var(--ink); text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:10px 16px; font-size:.82rem; font-weight:600; background:var(--panel); white-space:nowrap; display:inline-flex; align-items:center; min-height:2.75rem}
+  a.app-link{color:var(--ink); text-decoration:none; border:1px solid var(--line); border-radius:0; padding:10px 16px; font-size:.82rem; font-weight:600; background:var(--panel); white-space:nowrap; display:inline-flex; align-items:center; min-height:2.75rem}
   a.app-link:hover{border-color:var(--teal)}
-  a.app-link.settings-link{border-color:rgba(45,212,191,.55); color:var(--teal)}
-  a.app-link.settings-link:hover{border-color:var(--teal); background:rgba(45,212,191,.10)}
+  a.app-link.settings-link{border-color:rgba(255,255,255,.55); color:var(--teal)}
+  a.app-link.settings-link:hover{border-color:var(--teal); background:rgba(255,255,255,.10)}
   .settings-pointer{margin:0 0 20px; font-size:.93rem; color:var(--ink-dim)}
   .settings-pointer a{color:var(--teal); font-weight:600; text-decoration:underline; text-underline-offset:3px}
   .settings-pointer a:hover{color:var(--ink)}
@@ -70,9 +70,9 @@
   #settings{scroll-margin-top:18px}
   #settings:target h2{color:var(--teal)}
   #settings:target .settings{border-color:var(--teal); animation:settingsPulse 1.6s ease-out 2}
-  @keyframes settingsPulse{0%{box-shadow:0 0 0 0 rgba(45,212,191,.45)}100%{box-shadow:0 0 0 16px rgba(45,212,191,0)}}
+  @keyframes settingsPulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.45)}100%{box-shadow:0 0 0 16px rgba(255,255,255,0)}}
   /* ---------- Intro ---------- */
-  h1{font-family:Archivo,sans-serif; font-weight:800; font-size:clamp(2rem,6.2vw,3.4rem); line-height:1.04; letter-spacing:-.015em; margin:4px 0 14px; max-width:15ch}
+  h1{font-family:Archivo,sans-serif; font-weight:800; font-size:clamp(2rem,6.2vw,3.4rem); line-height:1.04; letter-spacing:-.02em; margin:4px 0 14px; max-width:15ch; text-transform:uppercase}
   .lede{color:var(--ink-dim); max-width:56ch; font-size:1.02rem; margin:0 0 22px}
   .lede strong{color:var(--ink)}
   .loop{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:0 0 26px}
@@ -81,68 +81,68 @@
   .loop span{color:var(--ink-dim); font-size:.86rem; line-height:1.45; display:block}
   .loop .n{font-family:"IBM Plex Mono",monospace; color:var(--teal); font-size:.72rem; letter-spacing:.18em; margin-bottom:8px; display:block}
   /* ---------- Stage ---------- */
-  .stage{border:1px solid var(--line); border-radius:26px; background:var(--panel); overflow:hidden; backdrop-filter:blur(6px)}
+  .stage{border:2px solid var(--line); border-radius:0; background:var(--panel); overflow:hidden; backdrop-filter:blur(6px)}
   .stage-head{display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; padding:16px 20px 0}
-  .phase-chip{font-family:"IBM Plex Mono",monospace; font-size:.74rem; letter-spacing:.16em; text-transform:uppercase; border:1px solid var(--line); border-radius:999px; padding:8px 14px; color:var(--ink-dim)}
-  .phase-chip.live{color:#06110e; background:var(--teal); border-color:var(--teal); font-weight:600}
-  .phase-chip.music{color:#160f02; background:var(--amber); border-color:var(--amber); font-weight:600}
+  .phase-chip{font-family:"IBM Plex Mono",monospace; font-size:.74rem; letter-spacing:.16em; text-transform:uppercase; border:1px solid var(--line); border-radius:0; padding:8px 14px; color:var(--ink-dim)}
+  .phase-chip.live{color:#000000; background:var(--teal); border-color:var(--teal); font-weight:600}
+  .phase-chip.music{color:#000000; background:var(--amber); border-color:var(--amber); font-weight:600}
   .timer{font-family:"IBM Plex Mono",monospace; font-size:1.05rem; font-weight:600}
   .timer small{color:var(--ink-faint); font-weight:400; font-size:.78rem}
-  .cam-zone{position:relative; margin:16px 20px 0; border-radius:20px; overflow:hidden; background:#000; aspect-ratio:4/3; max-height:520px}
+  .cam-zone{position:relative; margin:16px 20px 0; border-radius:0; overflow:hidden; background:#000; aspect-ratio:4/3; max-height:520px}
   @media(min-width:760px){ .cam-zone{aspect-ratio:16/9} }
   video#cam{width:100%; height:100%; object-fit:cover; transform:scaleX(-1); display:block; background:#000}
-  .cam-idle{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; text-align:center; padding:24px; color:var(--ink-dim); background:radial-gradient(80% 80% at 50% 40%, #12201c 0%, #05080a 75%)}
+  .cam-idle{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; text-align:center; padding:24px; color:var(--ink-dim); background:radial-gradient(80% 80% at 50% 40%, #1c1c1c 0%, #000000 75%)}
   .cam-idle b{color:var(--ink); font-family:Archivo,sans-serif; font-size:1.15rem}
   .cam-idle p{margin:0; max-width:38ch; font-size:.92rem}
   .oval{position:absolute; left:50%; top:50%; width:min(46%,270px); aspect-ratio:.78; transform:translate(-50%,-54%); border:2px dashed rgba(238,242,240,.55); border-radius:50%; pointer-events:none; transition:border-color .4s}
-  .oval.good{border-color:var(--teal); border-style:solid; box-shadow:0 0 0 999px rgba(0,0,0,.18), 0 0 34px rgba(45,212,191,.35)}
+  .oval.good{border-color:var(--teal); border-style:solid; box-shadow:0 0 0 999px rgba(0,0,0,.18), 0 0 34px rgba(255,255,255,.35)}
   .oval.bad{border-color:var(--danger)}
   .roi-tag{position:absolute; left:50%; transform:translateX(-50%); bottom:10px; font-family:"IBM Plex Mono",monospace; font-size:.68rem; letter-spacing:.14em; color:rgba(238,242,240,.75); text-transform:uppercase; pointer-events:none}
-  .progress{height:6px; background:rgba(238,242,240,.10); margin:16px 20px 0; border-radius:99px; overflow:hidden}
-  .progress i{display:block; height:100%; width:0%; background:var(--teal); border-radius:99px; transition:width .5s linear}
+  .progress{height:6px; background:rgba(238,242,240,.10); margin:16px 20px 0; border-radius:0; overflow:hidden}
+  .progress i{display:block; height:100%; width:0%; background:var(--teal); border-radius:0; transition:width .5s linear}
   .progress.music i{background:var(--amber)}
   /* Readouts */
   .readouts{display:grid; grid-template-columns:repeat(5,1fr); gap:10px; padding:16px 20px 4px}
   @media(max-width:900px){ .readouts{grid-template-columns:1fr 1fr 1fr} }
   .mode-bar{display:flex; flex-wrap:wrap; gap:10px; padding:14px 20px 0}
-  .mode-toggle{flex:1 1 220px; border:1px solid var(--line); background:rgba(0,0,0,.28); border-radius:14px; padding:12px 14px; text-align:left; color:var(--ink); cursor:pointer; font:inherit}
+  .mode-toggle{flex:1 1 220px; border:1px solid var(--line); background:rgba(0,0,0,.28); border-radius:0; padding:12px 14px; text-align:left; color:var(--ink); cursor:pointer; font:inherit}
   .mode-toggle b{font-family:Archivo,sans-serif; display:block; font-size:.95rem}
   .mode-toggle span{color:var(--ink-dim); font-size:.82rem; line-height:1.4; display:block; margin-top:2px}
-  .mode-toggle .pill{float:right; font-family:"IBM Plex Mono",monospace; font-size:.68rem; letter-spacing:.1em; padding:4px 8px; border-radius:999px; border:1px solid var(--line)}
+  .mode-toggle .pill{float:right; font-family:"IBM Plex Mono",monospace; font-size:.68rem; letter-spacing:.1em; padding:4px 8px; border-radius:0; border:1px solid var(--line)}
   .mode-toggle[aria-pressed="true"]{border-color:var(--teal); box-shadow:0 0 0 1px var(--teal) inset}
-  .mode-toggle[aria-pressed="true"] .pill{background:var(--teal); color:#04120e; border-color:var(--teal); font-weight:700}
-  .adaptive-banner{margin:12px 20px 0; border:1px solid rgba(45,212,191,.4); background:rgba(45,212,191,.08); border-radius:12px; padding:10px 14px; font-size:.9rem; color:var(--ink)}
+  .mode-toggle[aria-pressed="true"] .pill{background:var(--teal); color:#000000; border-color:var(--teal); font-weight:700}
+  .adaptive-banner{margin:12px 20px 0; border:1px solid rgba(255,255,255,.4); background:rgba(255,255,255,.08); border-radius:0; padding:10px 14px; font-size:.9rem; color:var(--ink)}
   .adaptive-banner:empty{display:none}
   .learn-list{display:grid; gap:8px}
-  .learn-row{display:flex; justify-content:space-between; gap:12px; align-items:baseline; border:1px solid var(--line); background:var(--panel); border-radius:12px; padding:12px 14px}
+  .learn-row{display:flex; justify-content:space-between; gap:12px; align-items:baseline; border:1px solid var(--line); background:var(--panel); border-radius:0; padding:12px 14px}
   .learn-row b{font-family:Archivo,sans-serif}
   .learn-row .meta{font-family:"IBM Plex Mono",monospace; font-size:.74rem; color:var(--teal); white-space:nowrap}
   .learn-row .meta.dim{color:var(--ink-faint)}
-  .group-panel{margin:12px 20px 0; border:1px solid var(--line); border-radius:14px; background:rgba(0,0,0,.28); padding:14px}
+  .group-panel{margin:12px 20px 0; border:1px solid var(--line); border-radius:0; background:rgba(0,0,0,.28); padding:14px}
   .group-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:10px}
   @media(max-width:720px){ .group-grid{grid-template-columns:1fr 1fr} }
-  .person{border:1px solid var(--line); border-radius:12px; padding:10px 12px}
+  .person{border:1px solid var(--line); border-radius:0; padding:10px 12px}
   .person .plab{font-family:"IBM Plex Mono",monospace; font-size:.66rem; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-faint)}
   .person .pval{font-family:Archivo,sans-serif; font-weight:800; font-size:1.4rem}
   #faceBoxes{position:absolute; inset:0; pointer-events:none; overflow:hidden}
-  .face-box{position:absolute; border:2px solid var(--teal); border-radius:14px; box-shadow:0 0 18px rgba(45,212,191,.25); transition:none}
-  .face-box.bad{border-color:var(--danger); box-shadow:0 0 18px rgba(240,133,122,.25)}
+  .face-box{position:absolute; border:2px solid var(--teal); border-radius:0; box-shadow:0 0 18px rgba(255,255,255,.25); transition:none}
+  .face-box.bad{border-color:#fff; border-style:dashed; box-shadow:0 0 18px rgba(255,255,255,.25)}
   #faceOutline{pointer-events:none; z-index:3}
-  .face-box .fb-lab{position:absolute; left:0; top:-1.55rem; background:var(--teal); color:#04120e; font-family:"IBM Plex Mono",monospace; font-size:.62rem; font-weight:600; letter-spacing:.1em; padding:3px 8px; border-radius:6px 6px 6px 0; white-space:nowrap; text-transform:uppercase}
-  .coh-bar{height:10px; border-radius:99px; background:rgba(238,242,240,.12); overflow:hidden; margin-top:8px}
+  .face-box .fb-lab{position:absolute; left:0; top:-1.55rem; background:var(--teal); color:#000000; font-family:"IBM Plex Mono",monospace; font-size:.62rem; font-weight:600; letter-spacing:.1em; padding:3px 8px; border-radius:0 6px 6px 0; white-space:nowrap; text-transform:uppercase}
+  .coh-bar{height:10px; border-radius:0; background:rgba(238,242,240,.12); overflow:hidden; margin-top:8px}
   .coh-bar i{display:block; height:100%; background:var(--teal); width:0%; transition:width .5s}
   .read{border:1px solid var(--line); border-radius:var(--radius); padding:14px 16px; background:rgba(0,0,0,.28)}
   .read .lab{font-family:"IBM Plex Mono",monospace; font-size:.68rem; letter-spacing:.18em; text-transform:uppercase; color:var(--ink-faint)}
   .read .val{font-family:Archivo,sans-serif; font-weight:800; font-size:clamp(1.7rem,5vw,2.5rem); line-height:1.1; margin-top:2px}
   .read .val small{font-size:.85rem; font-weight:600; color:var(--ink-dim)}
   .read .sub{font-size:.78rem; color:var(--ink-dim); min-height:1.2em}
-  .qualbar{height:8px; border-radius:99px; background:rgba(238,242,240,.12); overflow:hidden; margin-top:8px}
+  .qualbar{height:8px; border-radius:0; background:rgba(238,242,240,.12); overflow:hidden; margin-top:8px}
   .qualbar i{display:block; height:100%; width:0%; background:var(--danger); transition:width .4s, background .4s}
   .status-line{padding:10px 20px 0; color:var(--ink-dim); font-size:.92rem; min-height:1.6em}
   .status-line.warn{color:var(--amber)}
-  .status-line.err{color:var(--danger)}
+  .status-line.err{background:#fff; color:#000; font-weight:700; padding:10px 14px; display:inline-block; margin-top:10px}
   .light-state{display:flex; align-items:center; gap:10px; padding:4px 20px 18px; color:var(--ink-dim); font-size:.88rem}
-  .swatch{width:22px; height:22px; border-radius:50%; border:1px solid var(--line); flex:none; transition:background 1.2s}
+  .swatch{width:22px; height:22px; border-radius:0; border:1px solid var(--line); flex:none; transition:background 1.2s}
   /* Face state layer */
   .state-head{display:flex; flex-wrap:wrap; gap:6px 14px; align-items:baseline; justify-content:space-between; padding:18px 20px 0}
   .state-head b{font-family:Archivo,sans-serif; font-size:1rem}
@@ -154,16 +154,16 @@
   @media(max-width:720px){ .state-reads,.state-head,.state-note{padding-left:14px; padding-right:14px} }
   /* Controls */
   .controls{padding:6px 20px 22px; display:flex; flex-wrap:wrap; gap:10px; align-items:center}
-  .btn{appearance:none; border:0; cursor:pointer; border-radius:999px; font-family:Archivo,sans-serif; font-weight:700; font-size:1rem; padding:14px 28px; min-height:3.25rem}
-  .btn-primary{background:var(--teal); color:#04120e}
+  .btn{appearance:none; border:0; cursor:pointer; border-radius:0; font-family:Archivo,sans-serif; font-weight:700; font-size:1rem; padding:14px 28px; min-height:3.25rem}
+  .btn-primary{background:var(--teal); color:#000000}
   .btn-primary:hover{filter:brightness(1.08)}
   .btn-ghost{background:transparent; color:var(--ink); border:1px solid var(--line)}
   .btn-ghost:hover{border-color:var(--ink-dim)}
   .btn[disabled]{opacity:.45; cursor:not-allowed}
-  .btn-danger{background:transparent; color:var(--danger); border:1px solid rgba(240,133,122,.5)}
+  .btn-danger{background:transparent; color:var(--danger); border:2px solid #fff}
   /* Tracks */
   section.block{margin-top:26px}
-  h2{font-family:Archivo,sans-serif; font-size:1.25rem; font-weight:700; margin:0 0 6px}
+  h2{font-family:Archivo,sans-serif; font-size:1.25rem; font-weight:700; margin:0 0 6px; text-transform:uppercase; letter-spacing:.01em}
   .block p.hint{color:var(--ink-dim); margin:0 0 14px; font-size:.93rem; max-width:62ch}
   .tracks{display:grid; grid-template-columns:repeat(3,1fr); gap:10px}
   .track{position:relative; border:1px solid var(--line); border-radius:var(--radius); background:var(--panel); padding:16px; cursor:pointer; text-align:left; color:var(--ink); font:inherit; width:100%}
@@ -173,16 +173,16 @@
   .track[aria-checked="true"]{border-color:var(--teal); box-shadow:0 0 0 1px var(--teal) inset}
   .track[aria-checked="true"]::after{content:"Selected"; position:absolute; top:12px; right:12px; font-family:"IBM Plex Mono",monospace; font-size:.62rem; letter-spacing:.14em; text-transform:uppercase; color:var(--teal)}
   .filepick-wrap{margin-top:12px; display:flex; flex-wrap:wrap; align-items:center; gap:10px}
-  input[type="file"]{font:inherit; font-size:.88rem; color:var(--ink-dim); background:var(--panel); border:1px dashed var(--line); border-radius:999px; padding:8px 14px; min-height:2.75rem; max-width:100%}
-  input[type="file"]::file-selector-button{font:inherit; font-weight:600; color:var(--ink); background:rgba(238,242,240,.08); border:1px solid var(--line); border-radius:999px; padding:8px 16px; margin-right:10px; min-height:2.25rem; cursor:pointer}
+  input[type="file"]{font:inherit; font-size:.88rem; color:var(--ink-dim); background:var(--panel); border:1px dashed var(--line); border-radius:0; padding:8px 14px; min-height:2.75rem; max-width:100%}
+  input[type="file"]::file-selector-button{font:inherit; font-weight:600; color:var(--ink); background:rgba(238,242,240,.08); border:1px solid var(--line); border-radius:0; padding:8px 16px; margin-right:10px; min-height:2.25rem; cursor:pointer}
   .custom-name{font-family:"IBM Plex Mono",monospace; font-size:.8rem; color:var(--amber); margin-left:8px}
   .sel-line{font-size:.95rem; color:var(--ink-dim); margin:0 0 4px}
   .sel-line b{color:var(--ink); font-family:Archivo,sans-serif}
   /* Album-grouped picker */
-  .pick{display:flex; justify-content:space-between; align-items:baseline; gap:10px; width:100%; background:transparent; border:0; border-top:1px solid var(--line); color:var(--ink); font:inherit; font-size:.9rem; text-align:left; padding:9px 8px; cursor:pointer; border-radius:6px; min-height:2.75rem}
+  .pick{display:flex; justify-content:space-between; align-items:baseline; gap:10px; width:100%; background:transparent; border:0; border-top:1px solid var(--line); color:var(--ink); font:inherit; font-size:.9rem; text-align:left; padding:9px 8px; cursor:pointer; border-radius:0; min-height:2.75rem}
   .album li:first-child .pick{border-top:0}
   .pick:hover{background:rgba(238,242,240,.05)}
-  .pick[aria-pressed="true"]{background:rgba(45,212,191,.10); box-shadow:inset 0 0 0 1px var(--teal)}
+  .pick[aria-pressed="true"]{background:rgba(255,255,255,.10); box-shadow:inset 0 0 0 1px var(--teal)}
   .pick .pick-ev{font-family:"IBM Plex Mono",monospace; font-size:.66rem; color:var(--teal); white-space:nowrap}
   .pick .pick-ev.none{color:var(--ink-faint)}
   .pick .pick-src{font-family:"IBM Plex Mono",monospace; font-size:.62rem; color:var(--ink-faint); white-space:nowrap}
@@ -190,17 +190,17 @@
   .settings{border:1px solid var(--line); border-radius:var(--radius); background:var(--panel); padding:16px 18px}
   .settings label{display:block; font-family:"IBM Plex Mono",monospace; font-size:.7rem; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:8px}
   .settings .row{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
-  .settings input[type="password"], .settings input[type="text"]{flex:1 1 240px; font:inherit; font-size:.92rem; color:var(--ink); background:rgba(0,0,0,.35); border:1px solid var(--line); border-radius:999px; padding:10px 16px; min-height:2.75rem}
+  .settings input[type="password"], .settings input[type="text"]{flex:1 1 240px; font:inherit; font-size:.92rem; color:var(--ink); background:rgba(0,0,0,.35); border:1px solid var(--line); border-radius:0; padding:10px 16px; min-height:2.75rem}
   .settings .tok-state{font-family:"IBM Plex Mono",monospace; font-size:.78rem; color:var(--ink-dim)}
   .settings .tok-state.ok{color:var(--teal)}
   .settings p{color:var(--ink-dim); font-size:.88rem; margin:10px 0 0}
   .save-box{margin-top:14px; border:1px solid var(--line); border-radius:var(--radius); background:rgba(0,0,0,.3); padding:16px 18px}
   .save-box .row{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
   .save-box label{font-family:"IBM Plex Mono",monospace; font-size:.7rem; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-faint); width:100%}
-  .save-box input[type="text"]{flex:1 1 200px; font:inherit; font-size:.95rem; color:var(--ink); background:rgba(0,0,0,.35); border:1px solid var(--line); border-radius:999px; padding:10px 16px; min-height:2.75rem}
+  .save-box input[type="text"]{flex:1 1 200px; font:inherit; font-size:.95rem; color:var(--ink); background:rgba(0,0,0,.35); border:1px solid var(--line); border-radius:0; padding:10px 16px; min-height:2.75rem}
   .save-status{font-size:.9rem; color:var(--ink-dim); margin-top:10px; min-height:1.4em}
   .save-status.ok{color:var(--teal)}
-  .save-status.err{color:var(--danger)}
+  .save-status.err{color:#fff; font-weight:700}
   /* Full catalog */
   .albums{display:grid; grid-template-columns:repeat(3,1fr); gap:10px}
   .album{border:1px solid var(--line); border-radius:var(--radius); background:var(--panel); padding:16px 18px}
@@ -215,25 +215,25 @@
   .chart-card{border:1px solid var(--line); border-radius:var(--radius); background:var(--panel); padding:16px 18px}
   canvas#liveChart{width:100%; height:150px; display:block}
   .chart-legend{display:flex; flex-wrap:wrap; gap:16px; font-family:"IBM Plex Mono",monospace; font-size:.72rem; color:var(--ink-dim); margin-top:8px; letter-spacing:.06em}
-  .dot{display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:6px; vertical-align:1px}
+  .dot{display:inline-block; width:9px; height:9px; border-radius:0; margin-right:6px; vertical-align:1px}
   /* Live instrument deck */
   .viz-grid{display:grid; grid-template-columns:1.4fr 1fr; gap:10px}
-  .viz-card{border:1px solid var(--line); border-radius:var(--radius); background:rgba(4,10,9,.82); padding:14px 16px; position:relative; overflow:hidden}
-  .viz-card.beat{border-color:hsl(var(--glow-h) 80% 55% / .8)}
+  .viz-card{border:1px solid var(--line); border-radius:var(--radius); background:rgba(0,0,0,.82); padding:14px 16px; position:relative; overflow:hidden}
+  .viz-card.beat{border-color:rgba(255,255,255,.85)}
   .viz-card h3{margin:0 0 8px; font-family:"IBM Plex Mono",monospace; font-size:.68rem; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-faint); font-weight:600; display:flex; justify-content:space-between; gap:8px}
   .viz-card h3 b{color:var(--ink); font-family:Archivo,sans-serif; letter-spacing:.02em; font-size:.85rem; text-transform:none}
   canvas#vizWave{width:100%; height:130px; display:block}
   canvas#vizTrend{width:100%; height:130px; display:block}
   canvas#vizRadar{width:100%; height:190px; display:block}
   .viz-meta{font-family:"IBM Plex Mono",monospace; font-size:.72rem; color:var(--ink-dim); margin-top:6px; letter-spacing:.04em}
-  .viz-ribbon{display:flex; height:14px; border-radius:7px; overflow:hidden; border:1px solid var(--line); margin-top:10px; background:rgba(255,255,255,.03)}
+  .viz-ribbon{display:flex; height:14px; border-radius:0; overflow:hidden; border:1px solid var(--line); margin-top:10px; background:rgba(255,255,255,.03)}
   .viz-ribbon i{display:block; height:100%}
   .gate{margin-top:10px}
   .gate .g-lab{display:flex; justify-content:space-between; font-family:"IBM Plex Mono",monospace; font-size:.7rem; letter-spacing:.08em; color:var(--ink-dim); text-transform:uppercase}
-  .gate .g-bar{height:8px; border-radius:4px; background:rgba(255,255,255,.06); margin-top:4px; overflow:hidden}
+  .gate .g-bar{height:8px; border-radius:0; background:rgba(255,255,255,.06); margin-top:4px; overflow:hidden}
   .gate .g-bar i{display:block; height:100%; width:0%; background:var(--teal); transition:width .5s ease}
   .gate.pass .g-bar i{background:var(--teal)} .gate.fail .g-bar i{background:var(--amber)}
-  .proof-card{margin-top:14px; border:1px solid rgba(45,212,191,.5); border-radius:var(--radius); background:linear-gradient(160deg, rgba(45,212,191,.10), rgba(0,0,0,.35)); padding:16px 18px}
+  .proof-card{margin-top:14px; border:1px solid rgba(255,255,255,.5); border-radius:var(--radius); background:linear-gradient(160deg, rgba(255,255,255,.10), rgba(0,0,0,.35)); padding:16px 18px}
   .proof-card h3{margin:0 0 8px; font-family:"IBM Plex Mono",monospace; font-size:.68rem; letter-spacing:.2em; text-transform:uppercase; color:var(--teal)}
   .proof-card .pc-row{display:flex; justify-content:space-between; gap:12px; padding:5px 0; border-top:1px solid var(--line); font-size:.92rem}
   .proof-card .pc-row:first-of-type{border-top:0}
@@ -245,7 +245,7 @@
   .versus{display:grid; grid-template-columns:1fr auto 1fr; gap:10px; align-items:stretch}
   .vs-card{border:1px solid var(--line); border-radius:var(--radius); background:var(--panel); padding:18px}
   .vs-card h3{margin:0 0 10px; font-family:"IBM Plex Mono",monospace; font-size:.72rem; letter-spacing:.18em; text-transform:uppercase; color:var(--ink-faint); font-weight:600}
-  .vs-card.music{border-color:rgba(245,176,76,.55)}
+  .vs-card.music{border-color:rgba(255,255,255,.55)}
   .vs-row{display:flex; justify-content:space-between; align-items:baseline; padding:7px 0; border-top:1px solid var(--line)}
   .vs-row:first-of-type{border-top:0}
   .vs-row .k{color:var(--ink-dim); font-size:.88rem}
@@ -257,14 +257,14 @@
   canvas#fullChart{width:100%; height:230px; display:block}
   .dl-row{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px}
   .log-meta{font-family:"IBM Plex Mono",monospace; font-size:.78rem; color:var(--ink-dim); margin-top:10px}
-  .dl-status{font-size:.92rem; line-height:1.5; color:var(--ink); background:rgba(45,212,191,.08); border:1px solid rgba(45,212,191,.35); border-radius:12px; padding:10px 14px; margin-top:12px}
+  .dl-status{font-size:.92rem; line-height:1.5; color:var(--ink); background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.35); border-radius:0; padding:10px 14px; margin-top:12px}
   .dl-status:empty{display:none}
   .dl-note{font-size:.88rem; line-height:1.5; color:var(--ink-dim); margin-top:10px}
   .log-view{margin-top:14px; border:1px solid var(--line); border-radius:var(--radius); background:rgba(0,0,0,.3); padding:14px}
   .log-view-head{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:10px}
   .log-view-head .lv-title{font-family:Archivo,sans-serif; font-weight:700; margin-right:auto}
   .btn-small{padding:8px 16px; min-height:2.4rem; font-size:.88rem}
-  .log-view textarea{width:100%; box-sizing:border-box; height:300px; resize:vertical; background:#04120e; color:var(--ink); border:1px solid var(--line); border-radius:10px; padding:10px 12px; font-family:"IBM Plex Mono",monospace; font-size:.72rem; line-height:1.45; white-space:pre; overflow:auto}
+  .log-view textarea{width:100%; box-sizing:border-box; height:300px; resize:vertical; background:#000000; color:var(--ink); border:1px solid var(--line); border-radius:0; padding:10px 12px; font-family:"IBM Plex Mono",monospace; font-size:.72rem; line-height:1.45; white-space:pre; overflow:auto}
   .log-view .hint{margin-top:10px}
   /* How it works / honesty */
   .notes{display:grid; grid-template-columns:1fr 1fr; gap:10px}
@@ -313,7 +313,7 @@
 
   <div class="loop" aria-label="How the loop works">
     <div><span class="n">01 · MEASURE</span><b>Baseline — 60 clean seconds</b><span>Face the camera, good light, hold still. Camera only, no music. The clock counts only seconds that pass the signal checks, and it waits until it has all 60. This is your before.</span></div>
-    <div><span class="n">02 · RESPOND</span><b>The room decides</b><span>After baseline the room picks the track itself — from your state (settling / steady / activated / deeply calm) and its learned ranking — then picks the next one when it ends. The screen glow drifts with you: calm pulls it deep blue-green and dim, activation warms it amber and bright — and if your eyes start fading, it lifts brighter and cooler to hold you.</span></div>
+    <div><span class="n">02 · RESPOND</span><b>The room decides</b><span>After baseline the room picks the track itself — from your state (settling / steady / activated / deeply calm) and its learned ranking — then picks the next one when it ends. The screen glow drifts with you: calm pulls it dim, activation lifts it bright — and if your eyes start fading, it lifts brighter to hold you.</span></div>
     <div><span class="n">03 · PROVE</span><b>The timeline</b><span>HR, RMSSD, breathing, state, blinks, eye closure, attention, expression, phase, track, light — and group coherence in group mode — logged together every second. Copy it out and read the loop yourself.</span></div>
   </div>
 
@@ -409,7 +409,7 @@
     </div>
 
     <p class="status-line" id="statusLine">Pick a track, then start. Baseline runs first — 60 quiet seconds, no music.</p>
-    <div class="light-state"><span class="swatch" id="swatch" style="background:hsl(172 64% 30%)"></span><span id="lightDesc">Room light: idle — it starts answering once your pulse is locked.</span></div>
+    <div class="light-state"><span class="swatch" id="swatch" style="background:hsl(0 0% 30%)"></span><span id="lightDesc">Room light: idle — it starts answering once your pulse is locked.</span></div>
 
     <div class="save-box" id="cohortPanel" hidden>
       <label style="display:flex; gap:10px; align-items:flex-start">
@@ -512,7 +512,7 @@
       <div class="viz-card">
         <h3><span>HR · RMSSD trend</span><b id="vizTrendNow">—</b></h3>
         <canvas id="vizTrend" width="1000" height="260"></canvas>
-        <div class="viz-meta"><span class="dot" style="background:#2dd4bf"></span>HR bpm&nbsp;&nbsp;<span class="dot" style="background:#f5b04c"></span>RMSSD ms</div>
+        <div class="viz-meta"><span class="dot" style="background:#ffffff"></span>HR bpm&nbsp;&nbsp;<span class="dot" style="background:#8a8a8a"></span>RMSSD ms</div>
       </div>
       <div class="viz-card">
         <h3><span>Track response</span><b id="vizPhase">Ready</b></h3>
@@ -531,9 +531,9 @@
     <div class="chart-card">
       <canvas id="liveChart" width="1000" height="300"></canvas>
       <div class="chart-legend">
-        <span><span class="dot" style="background:#2dd4bf"></span>HR (bpm)</span>
-        <span><span class="dot" style="background:#f5b04c"></span>Light warmth</span>
-        <span><span class="dot" style="background:#7e8d88"></span>Dashed line = music starts</span>
+        <span><span class="dot" style="background:#ffffff"></span>HR (bpm)</span>
+        <span><span class="dot" style="background:#8a8a8a"></span>Light</span>
+        <span><span class="dot" style="background:#8a8a8a"></span>Dashed line = music starts</span>
       </div>
     </div>
   </section>
@@ -578,8 +578,8 @@
     <div class="chart-card" style="margin-top:10px">
       <canvas id="fullChart" width="1000" height="460"></canvas>
       <div class="chart-legend">
-        <span><span class="dot" style="background:#2dd4bf"></span>HR (bpm)</span>
-        <span><span class="dot" style="background:#f5b04c"></span>Light warmth</span>
+        <span><span class="dot" style="background:#ffffff"></span>HR (bpm)</span>
+        <span><span class="dot" style="background:#8a8a8a"></span>Light</span>
         <span>Shaded band = music phase</span>
       </div>
     </div>
@@ -1902,9 +1902,9 @@ function applyGlow(){
   var hue = Math.round(172 + (36 - 172) * a);
   var sat = Math.round(64 + (82 - 64) * a);
   var lig = Math.round(15 + (33 - 15) * a);
-  var label = a < 0.33 ? "calm — deep blue-green, dim" : (a < 0.66 ? "in between — shifting" : "activated — warm amber, brighter");
+  var label = a < 0.33 ? "calm — dim, low" : (a < 0.66 ? "in between — shifting" : "activated — bright, high");
   // Alertness drives the light too, layered under the physiology color:
-  // fading lifts it brighter and cooler, drowsy lifts it harder — the way
+  // fading lifts it brighter, drowsy lifts it harder — the way
   // daylight holds a person awake. Smoothed so the room never strobes.
   var tHue = 0, tLig = 0;
   // The light answers alertness ONLY when the verdict is eye-backed
@@ -1919,13 +1919,14 @@ function applyGlow(){
   ST.glowDl += (tLig - ST.glowDl) * 0.25;
   hue = Math.round(hue + ST.glowDh);
   lig = Math.max(4, Math.min(60, Math.round(lig + ST.glowDl)));
-  if (alertLive) label += ST.alertness === "drowsy" ? " · alertness low — light lifted bright and cool to hold you" : " · alertness fading — light lifting to hold you";
+  if (alertLive) label += ST.alertness === "drowsy" ? " · alertness low — light lifted bright to hold you" : " · alertness fading — light lifting to hold you";
+  hue = 0; sat = 0; // Monochrome room light: activation drives brightness only, never hue.
   var root = document.documentElement.style;
   root.setProperty("--glow-h", hue);
   root.setProperty("--glow-s", sat + "%");
   root.setProperty("--glow-l", lig + "%");
   $("swatch").style.background = "hsl(" + hue + " " + sat + "% " + (lig + 16) + "%)";
-  $("lightDesc").textContent = "Room light: " + label + " · hue " + hue + "° · brightness " + lig + "%";
+  $("lightDesc").textContent = "Room light: " + label + " · brightness " + lig + "%";
   return { hue:hue, saturation:sat, lightness:lig, warmth: Math.round(a*100)/100, label: label };
 }
 function beatFlash(){
@@ -2942,7 +2943,7 @@ function renderReadouts(){
   $("qualVal").textContent = (S.phase === "idle" || S.phase === "done") ? "—" : q + " / 100";
   var bar = $("qualBar");
   bar.style.width = q + "%";
-  bar.style.background = q >= 65 ? "var(--teal)" : (q >= 40 ? "var(--amber)" : "var(--danger)");
+  bar.style.background = q >= 65 ? "#ffffff" : (q >= 40 ? "#9a9a9a" : "#404040");
   $("qualSub").textContent = q >= 65 ? "Strong — hold still" : (q >= 40 ? "Fair — more light, less movement" : "Weak — face the camera, face a light");
   if (S.breathRate !== null){ $("breathVal").innerHTML = S.breathRate + " <small>/min</small>"; $("breathSub").textContent = "Breaths per minute · same video"; }
   else { $("breathVal").textContent = "—"; $("breathSub").textContent = S.face ? "Settling — needs ~30s of signal" : "No face — breathing withheld"; }
@@ -3238,7 +3239,7 @@ function setupCanvas(cv){
 }
 function drawChart(cv, entries, full){
   if (!entries.length){ var s0 = setupCanvas(cv); s0.ctx.clearRect(0,0,s0.w,s0.h);
-    s0.ctx.fillStyle = "#7e8d88"; s0.ctx.font = "13px 'IBM Plex Mono', monospace";
+    s0.ctx.fillStyle = "#8a8a8a"; s0.ctx.font = "13px 'IBM Plex Mono', monospace";
     s0.ctx.fillText("No data yet — the trace appears once a session is running.", 12, 24); return; }
   var s = setupCanvas(cv), ctx = s.ctx, W = s.w, H = s.h;
   var padL = 34, padR = 10, padT = 12, padB = 20;
@@ -3250,12 +3251,12 @@ function drawChart(cv, entries, full){
   // music phase shading
   if (musicStart !== null){
     var mx = padL + (musicStart / tMax) * iw;
-    ctx.fillStyle = "rgba(245,176,76,.08)"; ctx.fillRect(mx, padT, W - padR - mx, ih);
+    ctx.fillStyle = "rgba(255,255,255,.08)"; ctx.fillRect(mx, padT, W - padR - mx, ih);
     ctx.strokeStyle = "rgba(238,242,240,.45)"; ctx.setLineDash([4,4]);
     ctx.beginPath(); ctx.moveTo(mx, padT); ctx.lineTo(mx, padT + ih); ctx.stroke(); ctx.setLineDash([]);
   }
   // HR gridlines 50..120
-  ctx.font = "10px 'IBM Plex Mono', monospace"; ctx.fillStyle = "#7e8d88"; ctx.strokeStyle = "rgba(238,242,240,.08)";
+  ctx.font = "10px 'IBM Plex Mono', monospace"; ctx.fillStyle = "#8a8a8a"; ctx.strokeStyle = "rgba(238,242,240,.08)";
   [50, 70, 90, 110].forEach(function(v){
     var y = padT + ih - ((v - 40) / 100) * ih;
     ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
@@ -3272,9 +3273,9 @@ function drawChart(cv, entries, full){
     });
     ctx.stroke();
   }
-  line(function(e){ return e.light_warmth; }, "#f5b04c", 0, 1);
-  line(function(e){ return e.hr_bpm; }, "#2dd4bf", 40, 140);
-  ctx.fillStyle = "#7e8d88";
+  line(function(e){ return e.light_warmth; }, "#8a8a8a", 0, 1);
+  line(function(e){ return e.hr_bpm; }, "#ffffff", 40, 140);
+  ctx.fillStyle = "#8a8a8a";
   ctx.fillText("0s", padL, H - 6);
   var endLab = Math.round(tMax) + "s";
   ctx.fillText(endLab, W - padR - ctx.measureText(endLab).width, H - 6);
@@ -3452,7 +3453,7 @@ setInterval(function(){
    and live quality-gate progress for the running phase. Idle and
    no-signal states say so plainly; nothing is drawn from invented
    data. */
-var VIZ_STATE_COLORS = { "deeply calm":"#a78bfa", "steady":"#2dd4bf", "settling":"#38bdf8", "activated":"#f5b04c" };
+var VIZ_STATE_COLORS = { "deeply calm":"#ffffff", "steady":"#cfcfcf", "settling":"#8f8f8f", "activated":"#555555" };
 function vizCtx(id){ var c = $(id); return c ? c.getContext("2d") : null; }
 function vizWaiting(ctx, W, H, msg){
   ctx.clearRect(0, 0, W, H);
@@ -3478,7 +3479,7 @@ function drawVizWave(){
   ctx.clearRect(0, 0, W, H);
   ctx.strokeStyle = "rgba(238,242,240,.08)"; ctx.lineWidth = 1;
   for (var g = 1; g < 4; g++){ ctx.beginPath(); ctx.moveTo(0, H*g/4); ctx.lineTo(W, H*g/4); ctx.stroke(); }
-  ctx.strokeStyle = "#2dd4bf"; ctx.lineWidth = 3; ctx.beginPath();
+  ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 3; ctx.beginPath();
   for (var x = 0; x < n; x++){
     var px = x / (n - 1) * W, py = H/2 - (sig[x] / max) * (H/2 - 14);
     if (x === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
@@ -3488,14 +3489,14 @@ function drawVizWave(){
   S.beats.forEach(function(b){
     if (b.t < prep.t0 || b.t > prep.t0 + winMs) return;
     var bx = (b.t - prep.t0) / winMs * W;
-    ctx.fillStyle = b.artifact ? "rgba(240,133,122,.7)" : (b.repaired ? "rgba(245,176,76,.9)" : "#eef2f0");
+    ctx.fillStyle = b.artifact ? "rgba(255,255,255,.30)" : (b.repaired ? "rgba(150,150,150,.95)" : "#ffffff");
     ctx.beginPath(); ctx.arc(bx, 18, b.artifact ? 4 : 6, 0, Math.PI*2); ctx.fill();
     beatsShown++;
   });
-  ctx.fillStyle = "rgba(240,133,122,.5)";
+  ctx.fillStyle = "rgba(255,255,255,.55)";
   for (var j = 0; j < n; j++){ if (prep.bad[j]) ctx.fillRect(j / (n - 1) * W, H - 8, 2, 8); }
   $("vizWaveHr").textContent = S.hr !== null ? S.hr + " bpm" : "—";
-  $("vizWaveMeta").textContent = beatsShown + " beats in window · white = measured · amber = repaired · red = rejected";
+  $("vizWaveMeta").textContent = beatsShown + " beats in window · white = measured · grey = repaired · faint = rejected";
 }
 function drawVizTrend(){
   var c = $("vizTrend"); if (!c) return;
@@ -3517,12 +3518,12 @@ function drawVizTrend(){
     });
     ctx.stroke();
   }
-  line(hrs, "#2dd4bf"); line(rms, "#f5b04c");
+  line(hrs, "#ffffff"); line(rms, "#8a8a8a");
   var musIdx = -1;
   for (var k = 0; k < S.log.length; k++){ if (S.log[k].phase === "music"){ musIdx = k; break; } }
   if (musIdx > 0 && S.log.length > 1){
     var mx = musIdx / (S.log.length - 1) * W;
-    ctx.strokeStyle = "rgba(126,141,136,.8)"; ctx.setLineDash([6, 6]);
+    ctx.strokeStyle = "rgba(163,163,163,.8)"; ctx.setLineDash([6, 6]);
     ctx.beginPath(); ctx.moveTo(mx, 0); ctx.lineTo(mx, H); ctx.stroke(); ctx.setLineDash([]);
   }
   $("vizTrendNow").textContent = (S.hr !== null ? S.hr + " bpm" : "—") + " · " + (S.rmssdRun !== null ? Math.round(S.rmssdRun) + " ms" : "—");
@@ -3542,7 +3543,7 @@ function drawVizRadar(){
     { lab:"BREATHING", v: S.breathRate !== null && S.breathRate !== undefined ? Math.max(0, Math.min(1, 1 - (S.breathRate - 6) / (24 - 6))) : null },
     { lab:"SIGNAL", v: S.hr !== null ? Math.max(0, Math.min(1, (S.quality || 0) / 100)) : null }
   ];
-  ctx.font = "600 17px 'IBM Plex Mono', monospace"; ctx.fillStyle = "rgba(174,187,182,.9)"; ctx.textAlign = "center";
+  ctx.font = "600 17px 'IBM Plex Mono', monospace"; ctx.fillStyle = "rgba(163,163,163,.9)"; ctx.textAlign = "center";
   axes.forEach(function(a, i){
     var ang = -Math.PI/2 + i * Math.PI/2;
     ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(ang)*R, cy + Math.sin(ang)*R); ctx.stroke();
@@ -3558,7 +3559,7 @@ function drawVizRadar(){
       if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
     });
     ctx.closePath();
-    var col = VIZ_STATE_COLORS[st] || "#2dd4bf";
+    var col = VIZ_STATE_COLORS[st] || "#ffffff";
     ctx.fillStyle = col + "33"; ctx.fill();
     ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.stroke();
   }
@@ -3572,7 +3573,7 @@ function drawVizRadar(){
       else segs.push({ s: e.autonomic_state, n: 1 });
     });
     var total = segs.reduce(function(a, x){ return a + x.n; }, 0);
-    rib.innerHTML = total ? segs.map(function(x){ return '<i style="width:' + (x.n/total*100) + '%; background:' + (VIZ_STATE_COLORS[x.s] || "#7e8d88") + '"></i>'; }).join("") : "";
+    rib.innerHTML = total ? segs.map(function(x){ return '<i style="width:' + (x.n/total*100) + '%; background:' + (VIZ_STATE_COLORS[x.s] || "#8a8a8a") + '"></i>'; }).join("") : "";
     $("vizRibbonMeta").textContent = total ? ("State history: " + segs.map(function(x){ return capState(x.s) + " " + x.n + "s"; }).join(" · ")) : "State history appears once readings are clean.";
   }
 }
