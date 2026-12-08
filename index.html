@@ -768,9 +768,12 @@ var S = {
   activation: 0.15,        // smoothed 0 calm .. 1 activated
   baselineStats: null, musicStats: null,
   breathRate: null, breathSnr: 0, autonomicState: null, hrHistory: [],
-  currentSegment: null, segments: [], adaptiveLog: []
-};
-var BASELINE_S = 60;
+  currentSegment: null, segments: [], adaptiveLog: [],
+  // State latch (Cinnabar diligence, Dec 2026): holds the published
+  // autonomic state through brief live-read dropouts. Separate from the
+  // pulse lock (S.pulseLocked), which gates baseline counting.
+  stateLatch: null, pickLog: [], latchLog: []
+};var BASELINE_S = 60;
 
 /* ================= ADVANCED LAYER =================
    Added on top of the verified measurement core. Nothing below this block
@@ -799,10 +802,91 @@ function renderLearning(){
   if (!ranked.length){ el.innerHTML = '<div class="learn-row"><span style="color:var(--ink-dim)">No sessions learned yet — finish a session with both phases passing and the ranking appears here. Until then the room falls back to the catalog evidence (Higher Ground 520.8 ms, The Golden Child 429.8 ms, and so on).</span><span class="meta dim">0 sessions</span></div>'; return; }
   el.innerHTML = ranked.map(function(r,i){ return '<div class="learn-row"><span><b>'+ (i+1) +'. '+ r.title +'</b> <span style="color:var(--ink-dim); font-size:.84rem">· '+ r.sessions +' session'+(r.sessions===1?'':'s')+'</span></span><span class="meta">RMSSD '+(r.avgRmssdDelta>=0?'+':'')+r.avgRmssdDelta+' ms · HR '+(r.avgHrDelta>=0?'+':'')+r.avgHrDelta+' bpm</span></div>'; }).join("");
 }
+/* ---------------- State latch ----------------
+   The latch holds the published autonomic state through brief live-read
+   dropouts, and releases it — explicitly — when the read is really gone.
+   It is reversible: a returning read re-acquires it. It is NOT the pulse
+   lock (S.pulseLocked, ~3 s of consistent signal, gates baseline
+   counting); it is the state the room last trusted, with a tolerance of
+   4 failed ticks (LATCH_CLEAR_TICKS) before it lets go. A released latch
+   means the next pick is neutral: the room still needs a next track, so
+   it explores the catalog without claiming any state. */
+var LATCH_CLEAR_TICKS = 4; // failed 2 Hz ticks tolerated before the latch releases (~2 s)
+function newLatch(nowMs){
+  return { locked: false, state: null, failedTicks: 0, losses: 0,
+    everAcquired: false, unlatchedMs: 0, unlatchedSince: nowMs, lastLossAt: null };
+}
+function firstTickSignalGate(){
+  // The first tick that can acquire the latch must already have a real
+  // signal: face present, the two heart-rate methods agreeing, and a
+  // published heart rate. No state is ever latched from a warm-up tick.
+  return !!(S.face && S.consistent && S.hr !== null);
+}
+function latchStep(latch, liveState, nowMs, latchLog){
+  if (!latch) return;
+  if (liveState !== null && liveState !== undefined && firstTickSignalGate()){
+    latch.failedTicks = 0;
+    if (!latch.locked){
+      // Re-acquire: if the latch was holding unlatched time, close it out.
+      if (latch.unlatchedSince !== null){ latch.unlatchedMs += nowMs - latch.unlatchedSince; latch.unlatchedSince = null; }
+      latch.locked = true; latch.state = liveState;
+      latchLog.push({ t: new Date(nowMs).toISOString(), type: latch.everAcquired ? "re-acquired" : "acquired", state: liveState });
+      latch.everAcquired = true;
+    } else if (latch.state !== liveState){
+      latch.state = liveState;
+      latchLog.push({ t: new Date(nowMs).toISOString(), type: "state-change", state: liveState });
+    }
+    return;
+  }
+  // No live read on this tick.
+  latch.failedTicks++;
+  if (latch.locked && latch.failedTicks >= LATCH_CLEAR_TICKS){
+    latch.locked = false; latch.state = null;
+    latch.losses++; latch.lastLossAt = nowMs; latch.unlatchedSince = nowMs;
+    latchLog.push({ t: new Date(nowMs).toISOString(), type: "released", state: null, reason: "no live read for " + LATCH_CLEAR_TICKS + " failed ticks" });
+  }
+}
+/* Movement-test report: latch losses, time unlatched, and picks split
+   locked vs unlatched and neutral vs state-driven. Built only from the
+   latch and the pick log — never from asserted counts. */
+function movementReport(latch, pickLog, nowMs){
+  var L = latch || { losses: 0, unlatchedMs: 0, unlatchedSince: null };
+  var unlatchedMs = L.unlatchedMs + (L.unlatchedSince !== null && nowMs !== null && nowMs !== undefined ? Math.max(0, nowMs - L.unlatchedSince) : 0);
+  var r = { latch_losses: L.losses || 0, unlatched_seconds: Math.round(unlatchedMs / 100) / 10,
+    picks_total: 0, picks_latched: 0, picks_unlatched: 0,
+    neutral_picks_latched: 0, neutral_picks_unlatched: 0 };
+  (pickLog || []).forEach(function(p){
+    r.picks_total++;
+    if (p.latched) r.picks_latched++; else r.picks_unlatched++;
+    if (p.neutral){ if (p.latched) r.neutral_picks_latched++; else r.neutral_picks_unlatched++; }
+  });
+  return r;
+}
+/* One structured pick record per track choice, with its latch tag.
+   Separate from the latch log: picks are what the room played, latch
+   events are why the latch moved. The human-readable reason (with the
+   latch tag) still goes to S.adaptiveLog for the summary line. */
+function logPick(pick, trigger){
+  var rec = { t: new Date().toISOString(), trigger: trigger || "unknown",
+    track_id: pick.id, track_title: (TRACKS[pick.id] && TRACKS[pick.id].title) || pick.id,
+    state: pick.state, latched: !!pick.latched, neutral: !!pick.neutral, reason: pick.reason };
+  S.pickLog.push(rec);
+  S.adaptiveLog.push(pick.reason + " [" + (pick.latched ? "latch locked" : "latch released") + (pick.neutral ? " · neutral pick" : "") + "]");
+  return rec;
+}
 function adaptivePick(excludeId){
-  var state = S.autonomicState || "steady";
-  var ranked = rankedLearning().filter(function(r){ return r.id!==excludeId; });
+  var latched = !!(S.stateLatch && S.stateLatch.locked);
+  var state = latched ? S.stateLatch.state : null;
   var pool = Object.keys(TRACKS).filter(function(id){ return id!=="custom" && id!==excludeId; });
+  if (state === null){
+    // Explicit "no live read" state — never a silent fallback to "steady".
+    // Neutral pick: explore by catalog evidence only, with no state claim.
+    pool.sort(function(a,b){ return ((CATALOG_EVIDENCE[b]||120) - (CATALOG_EVIDENCE[a]||120)); });
+    var npick = pool[0];
+    return { id: npick, state: "no live read", latched: false, neutral: true,
+      reason: "No live read — the room could not read a state, so it picked " + TRACKS[npick].title + " as a neutral track (latch released). No state was claimed." };
+  }
+  var ranked = rankedLearning().filter(function(r){ return r.id!==excludeId; });
   // Learned effect dominates once it exists; catalog evidence breaks in newcomers.
   function score(id){
     var learned = ranked.filter(function(r){ return r.id===id; })[0];
@@ -815,7 +899,8 @@ function adaptivePick(excludeId){
   var pick = pool[0];
   var learnedTop = ranked[0];
   var reason = learnedTop && learnedTop.id===pick ? ("your strongest measured responder so far ("+(learnedTop.avgRmssdDelta>=0?"+":"")+learnedTop.avgRmssdDelta+" ms avg)") : ("catalog evidence — "+(CATALOG_EVIDENCE[pick]? CATALOG_EVIDENCE[pick]+" ms mean RMSSD in the LGDA app" : "no sessions yet, exploring"));
-  return { id: pick, reason: "State read as “"+state+"” — the room chose "+TRACKS[pick].title+" · "+reason+"." };
+  return { id: pick, state: state, latched: true, neutral: false,
+    reason: "State read as “"+state+"” — latch locked · the room chose "+TRACKS[pick].title+" · "+reason+"." };
 }
 function setAdaptiveBanner(msg){ var b=$("adaptiveBanner"); if(b) b.textContent = msg||""; }
 /* Breathing from the same camera signal: respiration modulates the slow
@@ -2801,9 +2886,11 @@ function estimate(){
   // structurally unpassable (the FFT needs 8 s of samples, the peak
   // rate needs 6 intervals), and counting those warm-up ticks as
   // failures added ~10 s of lag before the meter could ever read 100.
-  // Full marks need 12 passing estimates in the window (~6 s of lock),
-  // so the meter reaches 100 fast on a clean trace and still falls
-  // promptly when the signal dies. During warm-up the history is
+  // Full marks need 12 passing estimates in the window (~6 s of passing
+  // estimates — that is the quality meter's window, not the pulse lock,
+  // which is ~3 s of consecutive consistent seconds), so the meter
+  // reaches 100 fast on a clean trace and still falls promptly when the
+  // signal dies. During warm-up the history is
   // empty, passCount is 0, and detection earns nothing — the meter
   // caps at 55 until real attempts exist.
   var estimatorsWarm = S.hrFFT !== null && S.hrPeaks !== null;
@@ -2859,8 +2946,20 @@ function renderReadouts(){
   $("qualSub").textContent = q >= 65 ? "Strong — hold still" : (q >= 40 ? "Fair — more light, less movement" : "Weak — face the camera, face a light");
   if (S.breathRate !== null){ $("breathVal").innerHTML = S.breathRate + " <small>/min</small>"; $("breathSub").textContent = "Breaths per minute · same video"; }
   else { $("breathVal").textContent = "—"; $("breathSub").textContent = S.face ? "Settling — needs ~30s of signal" : "No face — breathing withheld"; }
-  if (S.autonomicState){ $("stateVal").textContent = S.autonomicState; $("stateSub").textContent = "HR " + (S.hr||"—") + " · RMSSD " + (S.rmssdRun!==null?Math.round(S.rmssdRun)+" ms":"—") + " · breath " + (S.breathRate!==null?S.breathRate+"/min":"—"); }
-  else { $("stateVal").textContent = "—"; $("stateSub").textContent = "Waiting for a clean heart-rate lock"; }
+  // The state label is provisional until the pulse lock holds (~3 s of
+  // steady signal): a published state before then is shown as provisional,
+  // and a lost live read shows the latch holding or released — never a
+  // state the room is not actually reading.
+  if (S.autonomicState){
+    var prov = S.pulseLocked ? "" : " · provisional";
+    $("stateVal").textContent = S.autonomicState + prov;
+    $("stateSub").textContent = "HR " + (S.hr||"—") + " · RMSSD " + (S.rmssdRun!==null?Math.round(S.rmssdRun)+" ms":"—") + " · breath " + (S.breathRate!==null?S.breathRate+"/min":"—") + (S.pulseLocked ? "" : " · provisional — pulse lock not yet held (about 3 seconds of steady signal)");
+  }
+  else if (S.stateLatch && S.stateLatch.locked){
+    $("stateVal").textContent = S.stateLatch.state + " · held";
+    $("stateSub").textContent = "No live read — latch holding the last state through a brief dropout (releases after " + LATCH_CLEAR_TICKS + " failed ticks)";
+  }
+  else { $("stateVal").textContent = "—"; $("stateSub").textContent = "No live read — latch released · waiting for a clean heart-rate lock"; }
   renderGroup();
 }
 
@@ -2903,6 +3002,7 @@ function startSession(){
     S.autoCand = null; S.autoCandSince = 0; S.smHr = null; S.smRmssd = null; S.smBreath = null;
     S.baselineStats = null; S.musicStats = null;
     S.breathRate = null; S.autonomicState = null; S.hrHistory = []; S.segments = []; S.adaptiveLog = []; S.currentSegment = null;
+    S.stateLatch = newLatch(Date.now()); S.pickLog = []; S.latchLog = [];
     resetGroupTracks();
     resetFaceState();
     setAdaptiveBanner(adaptiveMode ? "Adaptive on — baseline first, then the room chooses the track from your live state." : "Manual mode — your pick below plays after baseline.");
@@ -2930,12 +3030,12 @@ function beginBaseline(){
   $("skipBtn").hidden = false;
   $("progressWrap").className = "progress";
 }
-function beginMusic(){
+function beginMusic(trigger){
   S.baselineStats = phaseStats("baseline");
   if (adaptiveMode){
     var pick0 = adaptivePick(null);
+    logPick(pick0, trigger || "baseline-end");
     selectedTrack = pick0.id; reflectSelection();
-    S.adaptiveLog.push(pick0.reason);
     setAdaptiveBanner("Adaptive: " + pick0.reason);
   } else setAdaptiveBanner("Manual mode — playing your pick: " + trackTitle() + ".");
   S.currentSegment = { trackId: selectedTrack, title: trackTitle(), startLog: S.log.length };
@@ -3000,6 +3100,7 @@ function phaseStats(phase){
     clean_seconds: clean.length, total_seconds: entries.length,
     beats: beatsClean.length, beats_rejected: beatsRejected.length, beats_repaired: beatsRepaired.length,
     rejection_pct: beatsAll.length ? Math.round(beatsRejected.length / beatsAll.length * 1000) / 10 : 0,
+    weak_seconds: entries.filter(function(e){ return e.weak; }).length,
     mean_quality: meanQuality, peak_vs_fft_mean_diff_bpm: meanDiff,
     consistent_fraction: entries.length ? Math.round(clean.length / entries.length * 100) / 100 : 0,
     hr_drift_bpm: hrDrift, unstable: unstable
@@ -3095,7 +3196,7 @@ function renderSummary(){
   var bb = phaseBlinkMean("baseline"), mb = phaseBlinkMean("music");
   $("baseBlink").textContent = bb === null ? "Withheld" : bb + " /min · " + ST.yawnByPhase.baseline + " yawn" + (ST.yawnByPhase.baseline === 1 ? "" : "s");
   $("musBlink").textContent = mb === null ? "Withheld" : mb + " /min · " + ST.yawnByPhase.music + " yawn" + (ST.yawnByPhase.music === 1 ? "" : "s");
-  $("adaptiveLine").innerHTML = "<b>How the tracks were chosen:</b> " + (S.adaptiveLog && S.adaptiveLog.length ? S.adaptiveLog.join(" ") : (adaptiveMode ? "Adaptive was on, but no pick was logged." : "Manual mode — you chose " + trackTitle() + ".")) + (S.segments && S.segments.length>1 ? " Tracks played this session: " + S.segments.map(function(s){return s.title;}).join(" → ") + "." : "");
+  $("adaptiveLine").innerHTML = "<b>How the tracks were chosen:</b> " + (S.adaptiveLog && S.adaptiveLog.length ? S.adaptiveLog.join(" ") : (adaptiveMode ? "Adaptive was on, but no pick was logged." : "Manual mode — you chose " + trackTitle() + ".")) + (S.segments && S.segments.length>1 ? " Tracks played this session: " + S.segments.map(function(s){return s.title;}).join(" → ") + "." : "") + (S.stateLatch ? (function(){ var mv = movementReport(S.stateLatch, S.pickLog, Date.now()); return " <b>Movement test:</b> " + mv.latch_losses + " latch loss" + (mv.latch_losses===1?"":"es") + ", " + mv.unlatched_seconds + " s unlatched, " + mv.picks_total + " pick" + (mv.picks_total===1?"":"s") + " (" + mv.picks_latched + " latched, " + mv.picks_unlatched + " unlatched) · neutral picks " + mv.neutral_picks_latched + " latched / " + mv.neutral_picks_unlatched + " unlatched."; })() : "");
   var gs = $("groupSummary");
   if (groupMode){
     gs.hidden = false;
@@ -3186,6 +3287,9 @@ setInterval(function(){
   estimate();
   estimateBreathing();
   computeState();
+  // State latch: hold the published state through brief live-read
+  // dropouts; release it explicitly after 4 failed ticks. Every 2 Hz tick.
+  latchStep(S.stateLatch, S.autonomicState, Date.now(), S.latchLog);
   computeFaceState(Date.now());
   estimateGroup();
   // activation target from live state
@@ -3209,6 +3313,8 @@ setInterval(function(){
 
   // Phase transitions
   if (S.phase === "aligning"){
+    // Early-baseline banner: counting has not started yet — say so plainly.
+    setAdaptiveBanner("Baseline hasn't started counting yet — the room is still finding your pulse. Pulse lock takes about 3 seconds of steady signal.");
     if (S.pulseLocked && S.face && S.consistent && S.quality >= 50 && S.motion < 0.5){
       if (!S.alignGoodSince) S.alignGoodSince = now;
       var held = (now - S.alignGoodSince) / 1000;
@@ -3236,6 +3342,10 @@ setInterval(function(){
     else if (!S.face) setStatus("Face lost — face the camera again. The baseline clock counts only clean seconds (" + bClean + " of " + BASELINE_S + " so far), and it will wait for the rest.", "warn");
     else if (!S.consistent) setStatus("Waiting for a steady signal — baseline has " + bClean + " of " + BASELINE_S + " clean seconds. More light on your face, phone resting steady, hold still.", "warn");
     else setStatus("Baseline: " + bClean + " of " + BASELINE_S + " clean seconds. Hold still.");
+    // Early-baseline banner while the pulse lock is not yet held; the live
+    // count once it is.
+    if (!S.pulseLocked) setAdaptiveBanner("Baseline hasn't started counting yet — the room is still finding your pulse. Pulse lock takes about 3 seconds of steady signal.");
+    else setAdaptiveBanner("Baseline counting — " + bClean + " of " + BASELINE_S + " clean seconds.");
   }
   if (S.phase === "music"){
     var dur = player.duration && isFinite(player.duration) ? player.duration : 0;
@@ -3293,6 +3403,7 @@ setInterval(function(){
       hr_bpm: isClean ? S.hr : null,
       rmssd_ms: isClean ? S.rmssdRun : null,
       quality: S.quality,
+      weak: S.quality < 40, // weak-reading flag: quality under 40 is flagged, never smoothed over
       clean: isClean,
       consistent: S.consistent,
       hr_fft_bpm: S.hrFFT,
@@ -3500,7 +3611,7 @@ function renderProofCard(){
 
 /* ---------------- Events ---------------- */
 $("startBtn").addEventListener("click", startSession);
-$("skipBtn").addEventListener("click", function(){ if (S.phase === "baseline") beginMusic(); });
+$("skipBtn").addEventListener("click", function(){ if (S.phase === "baseline") beginMusic("skip"); });
 $("stopBtn").addEventListener("click", stopEarly);
 $("againBtn").addEventListener("click", function(){
   $("summary").classList.remove("show");
@@ -3533,7 +3644,7 @@ player.addEventListener("ended", function(){
     }
     if (S.currentSegment) S.segments.push({ trackId: S.currentSegment.trackId, title: S.currentSegment.title });
     var nxt = adaptivePick(selectedTrack);
-    S.adaptiveLog.push(nxt.reason);
+    logPick(nxt, "track-end");
     setAdaptiveBanner("Adaptive: " + nxt.reason);
     setStatus("Track ended. " + nxt.reason + " Playing it now — keep facing the camera, or tap Stop to finish and see the full summary.");
     selectedTrack = nxt.id; reflectSelection();
@@ -3546,9 +3657,9 @@ player.addEventListener("ended", function(){
 });
 function setDlStatus(msg){ $("dlStatus").textContent = msg; }
 function buildCsv(){
-  var head = "timestamp,elapsed_s,phase,track,hr_bpm,rmssd_ms,quality,clean,consistent,hr_fft_bpm,hr_peak_diff_bpm,face_detected,breath_rate_bpm,autonomic_state,blink_rate_per_min,perclos_pct,eye_openness_pct,alertness,attention,expression,head_stillness_pct,yawns_total,long_closures_total,microsleeps_total,group_coherence_pct,group_hr_1,group_hr_2,group_hr_3,group_hr_4,light_hue,light_saturation,light_lightness,light_warmth,light_state,pulse_snr,roi_tracked,bad_frac,seg_longest_s,exp_steps,fps,fft_trusted,face_src,skin_ncomp,skin_comp_count,skin_comp_fill,skin_comp_aspect,skin_comp_bw,skin_comp_bh,skin_comp_lum,skin_comp_merged,skin_fail";
+  var head = "timestamp,elapsed_s,phase,track,hr_bpm,rmssd_ms,quality,weak_reading,clean,consistent,hr_fft_bpm,hr_peak_diff_bpm,face_detected,breath_rate_bpm,autonomic_state,blink_rate_per_min,perclos_pct,eye_openness_pct,alertness,attention,expression,head_stillness_pct,yawns_total,long_closures_total,microsleeps_total,group_coherence_pct,group_hr_1,group_hr_2,group_hr_3,group_hr_4,light_hue,light_saturation,light_lightness,light_warmth,light_state,pulse_snr,roi_tracked,bad_frac,seg_longest_s,exp_steps,fps,fft_trusted,face_src,skin_ncomp,skin_comp_count,skin_comp_fill,skin_comp_aspect,skin_comp_bw,skin_comp_bh,skin_comp_lum,skin_comp_merged,skin_fail";
   var rows = S.log.map(function(e){
-    return [e.timestamp, e.elapsed_s, e.phase, e.track || "", e.hr_bpm === null ? "" : e.hr_bpm, e.rmssd_ms === null || e.rmssd_ms === undefined ? "" : e.rmssd_ms, e.quality, e.clean, e.consistent, e.hr_fft_bpm === null || e.hr_fft_bpm === undefined ? "" : e.hr_fft_bpm, e.hr_diff_bpm === null || e.hr_diff_bpm === undefined ? "" : e.hr_diff_bpm, e.face_detected, e.breath_rate_bpm === null || e.breath_rate_bpm === undefined ? "" : e.breath_rate_bpm, e.autonomic_state || "", e.blink_rate_per_min === null || e.blink_rate_per_min === undefined ? "" : e.blink_rate_per_min, e.perclos_pct === null || e.perclos_pct === undefined ? "" : e.perclos_pct, e.eye_openness_pct === null || e.eye_openness_pct === undefined ? "" : e.eye_openness_pct, e.alertness || "", e.attention || "", e.expression || "", e.head_stillness_pct === null || e.head_stillness_pct === undefined ? "" : e.head_stillness_pct, e.yawns_total === null || e.yawns_total === undefined ? "" : e.yawns_total, e.long_closures_total === null || e.long_closures_total === undefined ? "" : e.long_closures_total, e.microsleeps_total === null || e.microsleeps_total === undefined ? "" : e.microsleeps_total, e.group_coherence_pct === null || e.group_coherence_pct === undefined ? "" : e.group_coherence_pct, e.group_hr_1 === null || e.group_hr_1 === undefined ? "" : e.group_hr_1, e.group_hr_2 === null || e.group_hr_2 === undefined ? "" : e.group_hr_2, e.group_hr_3 === null || e.group_hr_3 === undefined ? "" : e.group_hr_3, e.group_hr_4 === null || e.group_hr_4 === undefined ? "" : e.group_hr_4, e.light_hue, e.light_saturation, e.light_lightness, e.light_warmth, '"' + e.light_state + '"', e.pulse_snr === null || e.pulse_snr === undefined ? "" : Number(e.pulse_snr).toFixed(2), e.roi_tracked === null || e.roi_tracked === undefined ? "" : e.roi_tracked, e.bad_frac === null || e.bad_frac === undefined ? "" : Number(e.bad_frac).toFixed(2), e.seg_longest_s === null || e.seg_longest_s === undefined ? "" : Number(e.seg_longest_s).toFixed(1), e.exp_steps === null || e.exp_steps === undefined ? "" : e.exp_steps, e.fps === null || e.fps === undefined ? "" : Number(e.fps).toFixed(1), e.fft_trusted === null || e.fft_trusted === undefined ? "" : e.fft_trusted, e.face_src === null || e.face_src === undefined ? "" : e.face_src, e.skin_ncomp === null || e.skin_ncomp === undefined ? "" : e.skin_ncomp, e.skin_comp_count === null || e.skin_comp_count === undefined ? "" : e.skin_comp_count, e.skin_comp_fill === null || e.skin_comp_fill === undefined ? "" : Number(e.skin_comp_fill).toFixed(2), e.skin_comp_aspect === null || e.skin_comp_aspect === undefined ? "" : Number(e.skin_comp_aspect).toFixed(2), e.skin_comp_bw === null || e.skin_comp_bw === undefined ? "" : e.skin_comp_bw, e.skin_comp_bh === null || e.skin_comp_bh === undefined ? "" : e.skin_comp_bh, e.skin_comp_lum === null || e.skin_comp_lum === undefined ? "" : Number(e.skin_comp_lum).toFixed(1), e.skin_comp_merged === null || e.skin_comp_merged === undefined ? "" : e.skin_comp_merged, e.skin_fail === null || e.skin_fail === undefined ? "" : e.skin_fail].join(",");
+    return [e.timestamp, e.elapsed_s, e.phase, e.track || "", e.hr_bpm === null ? "" : e.hr_bpm, e.rmssd_ms === null || e.rmssd_ms === undefined ? "" : e.rmssd_ms, e.quality, e.weak ? "yes" : "no", e.clean, e.consistent, e.hr_fft_bpm === null || e.hr_fft_bpm === undefined ? "" : e.hr_fft_bpm, e.hr_diff_bpm === null || e.hr_diff_bpm === undefined ? "" : e.hr_diff_bpm, e.face_detected, e.breath_rate_bpm === null || e.breath_rate_bpm === undefined ? "" : e.breath_rate_bpm, e.autonomic_state || "", e.blink_rate_per_min === null || e.blink_rate_per_min === undefined ? "" : e.blink_rate_per_min, e.perclos_pct === null || e.perclos_pct === undefined ? "" : e.perclos_pct, e.eye_openness_pct === null || e.eye_openness_pct === undefined ? "" : e.eye_openness_pct, e.alertness || "", e.attention || "", e.expression || "", e.head_stillness_pct === null || e.head_stillness_pct === undefined ? "" : e.head_stillness_pct, e.yawns_total === null || e.yawns_total === undefined ? "" : e.yawns_total, e.long_closures_total === null || e.long_closures_total === undefined ? "" : e.long_closures_total, e.microsleeps_total === null || e.microsleeps_total === undefined ? "" : e.microsleeps_total, e.group_coherence_pct === null || e.group_coherence_pct === undefined ? "" : e.group_coherence_pct, e.group_hr_1 === null || e.group_hr_1 === undefined ? "" : e.group_hr_1, e.group_hr_2 === null || e.group_hr_2 === undefined ? "" : e.group_hr_2, e.group_hr_3 === null || e.group_hr_3 === undefined ? "" : e.group_hr_3, e.group_hr_4 === null || e.group_hr_4 === undefined ? "" : e.group_hr_4, e.light_hue, e.light_saturation, e.light_lightness, e.light_warmth, '"' + e.light_state + '"', e.pulse_snr === null || e.pulse_snr === undefined ? "" : Number(e.pulse_snr).toFixed(2), e.roi_tracked === null || e.roi_tracked === undefined ? "" : e.roi_tracked, e.bad_frac === null || e.bad_frac === undefined ? "" : Number(e.bad_frac).toFixed(2), e.seg_longest_s === null || e.seg_longest_s === undefined ? "" : Number(e.seg_longest_s).toFixed(1), e.exp_steps === null || e.exp_steps === undefined ? "" : e.exp_steps, e.fps === null || e.fps === undefined ? "" : Number(e.fps).toFixed(1), e.fft_trusted === null || e.fft_trusted === undefined ? "" : e.fft_trusted, e.face_src === null || e.face_src === undefined ? "" : e.face_src, e.skin_ncomp === null || e.skin_ncomp === undefined ? "" : e.skin_ncomp, e.skin_comp_count === null || e.skin_comp_count === undefined ? "" : e.skin_comp_count, e.skin_comp_fill === null || e.skin_comp_fill === undefined ? "" : Number(e.skin_comp_fill).toFixed(2), e.skin_comp_aspect === null || e.skin_comp_aspect === undefined ? "" : Number(e.skin_comp_aspect).toFixed(2), e.skin_comp_bw === null || e.skin_comp_bw === undefined ? "" : e.skin_comp_bw, e.skin_comp_bh === null || e.skin_comp_bh === undefined ? "" : e.skin_comp_bh, e.skin_comp_lum === null || e.skin_comp_lum === undefined ? "" : Number(e.skin_comp_lum).toFixed(1), e.skin_comp_merged === null || e.skin_comp_merged === undefined ? "" : e.skin_comp_merged, e.skin_fail === null || e.skin_fail === undefined ? "" : e.skin_fail].join(",");
   });
   var beatHead = "beat_index,phase,timestamp,elapsed_s,ibi_ms,instant_bpm,rejected_artifact,repaired";
   var beatRows = S.beats.map(function(b, i){
@@ -3563,6 +3674,8 @@ function buildJson(){
     session: { started_at: new Date(S.sessionStart).toISOString(), artist: "Slator Blacc", owner: "LGDA Technologies", track: trackTitle(),
       adaptive_mode: adaptiveMode, group_mode: groupMode, adaptive_log: S.adaptiveLog, segments: S.segments, learned_ranking: rankedLearning(),
       baseline: S.baselineStats, music: S.musicStats,
+      movement_report: movementReport(S.stateLatch, S.pickLog, Date.now()),
+      latch_log: S.latchLog || [], pick_log: S.pickLog || [],
       note: "Wellness music. Not a medical device; HRV values are estimates for research and educational use only. A phase's meanHr/rmssd are null when that phase failed its self-checks (see checks and failReason); the entries and beats below are the full raw record either way." },
     entries: S.log,
     beats: S.beats.map(function(b){
@@ -3730,6 +3843,7 @@ function cohortAggregate(){
     quality_gate: { clean_seconds_min: 55, usable_beats_min: 40, agreement_max_bpm: 10 },
     baseline_quality: cohortQuality(S.baselineStats),
     music_quality: cohortQuality(S.musicStats),
+    movement_report: movementReport(S.stateLatch, S.pickLog, Date.now()),
     receipt: S.cohortReceipt || null,
     note: "Aggregate cohort export. No name, no video, no History save. Wellness measurement only; not a medical device."
   };
