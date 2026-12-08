@@ -291,6 +291,39 @@
     html{scroll-behavior:auto}
     #settings:target .settings{animation:none; box-shadow:0 0 0 1px var(--teal)}
   }
+
+  /* Catalog (Slator Blacc v2, in the Room) — black brutalist, same as the room */
+  .cat-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:10px}
+  .cat-album{border:1px solid var(--line); border-radius:0; background:var(--panel); padding:0}
+  .cat-art{display:block; width:100%; aspect-ratio:1/1; border-bottom:1px solid var(--line)}
+  .cat-body{padding:16px 18px}
+  .cat-body h3{margin:0 0 4px; font-family:Archivo,sans-serif; font-size:1.05rem; text-transform:uppercase; letter-spacing:-.01em}
+  .cat-state{margin:0 0 12px; font-family:"IBM Plex Mono",monospace; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-dim)}
+  .cat-tracks{list-style:none; margin:0 0 12px; padding:0; border-top:1px solid var(--line)}
+  .cat-tracks li{padding:10px 0 8px; border-bottom:1px solid var(--line); font-size:.9rem}
+  .cat-row{display:flex; align-items:center; gap:8px}
+  .cat-t{font-weight:700; flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .cat-dur{color:var(--ink-dim); font-family:"IBM Plex Mono",monospace; font-size:.78rem}
+  .cat-ev{font-family:"IBM Plex Mono",monospace; font-size:.66rem; color:var(--ink-faint); margin-top:4px}
+  .pick.cat-session{display:inline-block; width:auto; min-height:0; border:0; padding:8px 12px; background:var(--teal); color:#000; font-family:Archivo,sans-serif; font-weight:700; font-size:.76rem; text-transform:uppercase; letter-spacing:.06em; white-space:nowrap; cursor:pointer; border-radius:0}
+  .pick.cat-session[aria-pressed="true"]{background:#000; color:#fff; box-shadow:inset 0 0 0 1px #fff}
+  .cat-own{font-size:.76rem; font-weight:800; text-transform:uppercase; letter-spacing:.06em; text-decoration:none; border:1px solid var(--line); color:var(--ink); padding:8px 10px; white-space:nowrap}
+  .cat-own-album{display:flex; justify-content:space-between; align-items:center; gap:12px; border-top:1px solid var(--line); padding-top:12px}
+  .cat-price{font-size:1.3rem; font-weight:900; font-family:Archivo,sans-serif}
+  .cat-price small{display:block; font-size:.68rem; font-weight:700; color:var(--ink-dim); text-transform:uppercase; letter-spacing:.1em}
+  .cat-prices{display:grid; grid-template-columns:repeat(3,1fr); gap:0; border:1px solid var(--line); margin:18px 0}
+  .cat-prices>div{background:#fff; color:#000; padding:20px}
+  .cat-prices>div+div{border-left:1px solid #000}
+  .cat-prices h3{margin:0; font-family:Archivo,sans-serif; font-weight:900; text-transform:uppercase; font-size:.85rem; letter-spacing:.12em}
+  .cat-prices b{display:block; font-size:2.2rem; font-weight:900; font-family:Archivo,sans-serif; margin:.2rem 0}
+  .cat-prices span{color:#555; font-size:.9rem}
+  .cat-proof{background:#fff; color:#000; padding:28px 24px; text-align:center; margin-top:18px}
+  .cat-proof h3{margin:0 0 10px; font-family:Archivo,sans-serif; font-size:1.4rem; font-weight:900; text-transform:uppercase}
+  .cat-proof p{color:#555; margin:0 0 18px}
+  .cat-proof-btns{display:flex; gap:12px; justify-content:center; flex-wrap:wrap}
+  .cat-proof .btn-ghost{border:1px solid #000; color:#000; background:#fff}
+  @media(max-width:900px){ .cat-grid{grid-template-columns:repeat(2,1fr)} .cat-prices{grid-template-columns:1fr} .cat-prices>div+div{border-left:0; border-top:1px solid #000} }
+  @media(max-width:560px){ .cat-grid{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -302,6 +335,7 @@
     <div class="brand">LGDA Technologies<small>Live Great Die Awesome</small></div>
     <nav class="top-actions" aria-label="Page links">
       <a class="app-link settings-link" href="#settings">Settings ↓</a>
+      <a class="app-link" href="#catalog">Catalog ↓</a>
       <a class="app-link" href="https://lgda-technologies.base44.app" target="_blank" rel="noopener">Full LGDA app ↗</a>
       <a class="app-link" href="https://lgda-technologies.base44.app/vault" target="_blank" rel="noopener">Own the music — $5.99 a track ↗</a>
     </nav>
@@ -442,59 +476,225 @@
     </div>
   </section>
 
-  <section class="block" aria-label="Full catalog">
-    <h2>Pick a track — 9 albums, 27 tracks</h2>
-    <p class="hint">Tap any track to select it for the next run. Evidence shown is mean RMSSD from real sessions logged in the LGDA app; tracks without sessions yet say so. Streams load only when the session reaches Phase 2 — nothing preloads.</p>
-    <div class="albums">
-      <div class="album"><h3>Porter Ave</h3><ul>
-        <li><button class="pick" type="button" data-track="higher-ground" aria-pressed="true"><span>Higher Ground</span><span class="pick-ev">520.8 ms · 9 sessions</span></button></li>
-        <li><button class="pick" type="button" data-track="blue-beamer" aria-pressed="false"><span>Blue Beamer</span><span class="pick-ev none">No sessions yet</span></button></li>
-        <li><button class="pick" type="button" data-track="tripper" aria-pressed="false"><span>Tripper</span><span class="pick-ev none">No sessions yet</span></button></li>
-      </ul></div>
-      <div class="album"><h3>The Golden Child</h3><ul>
-        <li><button class="pick" type="button" data-track="the-golden-child" aria-pressed="false"><span>The Golden Child</span><span class="pick-ev">429.8 ms · 6 sessions</span></button></li>
-        <li><button class="pick" type="button" data-track="been-with-us" aria-pressed="false"><span>Been With Us</span><span class="pick-ev">371.7 ms · 1 session</span></button></li>
-        <li><button class="pick" type="button" data-track="no-conversation" aria-pressed="false"><span>No Conversation</span><span class="pick-ev none">No sessions yet</span></button></li>
-      </ul></div>
-      <div class="album"><h3>Black Foot Ronin Vol. Two</h3><ul>
-        <li><button class="pick" type="button" data-track="midnight" aria-pressed="false"><span>Midnight</span><span class="pick-ev">140.5 ms · 4 valid sessions</span></button></li>
-        <li><button class="pick" type="button" data-track="the-southside" aria-pressed="false"><span>The Southside</span><span class="pick-ev none">No sessions yet</span></button></li>
-        <li><button class="pick" type="button" data-track="innocence" aria-pressed="false"><span>Innocence</span><span class="pick-ev none">No sessions yet</span></button></li>
-      </ul></div>
-      <div class="album"><h3>75 Maryvale's</h3><ul>
-        <li><button class="pick" type="button" data-track="grand-entrance" aria-pressed="false"><span>Grand Entrance</span><span class="pick-ev">313.1 ms · 3 sessions</span></button></li>
-        <li><button class="pick" type="button" data-track="stone-mountain" aria-pressed="false"><span>Stone Mountain</span><span class="pick-ev none">No sessions yet</span></button></li>
-        <li><button class="pick" type="button" data-track="osoeastlakepark" aria-pressed="false"><span>OsoEastLakePark</span><span class="pick-ev none">No sessions yet</span></button></li>
-      </ul></div>
-      <div class="album"><h3>Bungaloo Blue</h3><ul>
-        <li><button class="pick" type="button" data-track="black-summer" aria-pressed="false"><span>Black Summer</span><span class="pick-ev">391.7 ms · 1 session</span></button></li>
-        <li><button class="pick" type="button" data-track="who" aria-pressed="false"><span>Who?</span><span class="pick-ev none">No sessions yet</span></button></li>
-        <li><button class="pick" type="button" data-track="red-light" aria-pressed="false"><span>Red Light</span><span class="pick-ev none">No sessions yet</span></button></li>
-      </ul></div>
-      <div class="album"><h3>Black Foot Ronin</h3><ul>
-        <li><button class="pick" type="button" data-track="noir" aria-pressed="false"><span>Noir</span><span class="pick-ev none">No sessions yet</span></button></li>
-        <li><button class="pick" type="button" data-track="done-told-y-all" aria-pressed="false"><span>Done Told Y'all</span><span class="pick-ev none">No sessions yet</span></button></li>
-        <li><button class="pick" type="button" data-track="i-did-it" aria-pressed="false"><span>I Did It</span><span class="pick-ev none">No sessions yet</span></button></li>
-      </ul></div>
-      <div class="album"><h3>In The Desert</h3><ul>
-        <li><button class="pick" type="button" data-track="tokyo" aria-pressed="false"><span>Tokyo</span><span class="pick-ev none">No sessions yet</span></button></li>
-        <li><button class="pick" type="button" data-track="yellow-italy" aria-pressed="false"><span>Yellow Italy</span><span class="pick-ev none">No sessions yet</span></button></li>
-        <li><button class="pick" type="button" data-track="31-wings" aria-pressed="false"><span>31 Wings</span><span class="pick-ev none">No sessions yet</span></button></li>
-      </ul></div>
-      <div class="album"><h3>From Darkness Came Dust</h3><ul>
-        <li><button class="pick" type="button" data-track="wont-shake" aria-pressed="false"><span>Won't Shake</span><span class="pick-src">Bundled file</span></button></li>
-        <li><button class="pick" type="button" data-track="out-the-window" aria-pressed="false"><span>Out The Window</span><span class="pick-src">Bundled file</span></button></li>
-        <li><button class="pick" type="button" data-track="the-antidote" aria-pressed="false"><span>The Antidote</span><span class="pick-src">Bundled file</span></button></li>
-      </ul></div>
-      <div class="album"><h3>Bungaloo Blue Vol. Two</h3><ul>
-        <li><button class="pick" type="button" data-track="one-of-us" aria-pressed="false"><span>One Of Us</span><span class="pick-ev none">No sessions yet</span></button></li>
-        <li><button class="pick" type="button" data-track="toothpick" aria-pressed="false"><span>Toothpick</span><span class="pick-ev none">No sessions yet</span></button></li>
-        <li><button class="pick" type="button" data-track="pay-off" aria-pressed="false"><span>Pay Off</span><span class="pick-ev none">No sessions yet</span></button></li>
-      </ul></div>
+    <section class="block" id="catalog" aria-label="The catalog — Slator Blacc">
+    <h2>Slator Blacc — the catalog</h2>
+    <p class="hint">Nine albums, twenty-seven tracks. Each album is a state the system can play to. Pick a track: run it as a session, or own it. Session buttons select the track, lock Manual mode, and start the loop if the room is idle — the camera keeps measuring the whole time. Evidence shown is mean RMSSD from real sessions logged in the LGDA app; tracks without sessions yet say so.</p>
+    <div class="cat-grid">
+      <article class="cat-album">
+        <svg class="cat-art" viewBox="0 0 400 400" role="img" aria-label="Black Foot Ronin Vol. Two artwork — grid"><rect width="400" height="400" fill="#fff"/><g fill="#000"><rect x="40" y="40" width="140" height="140"/><rect x="220" y="40" width="140" height="140" fill="none" stroke="#000" stroke-width="10"/><rect x="40" y="220" width="140" height="140" fill="none" stroke="#000" stroke-width="10"/><rect x="220" y="220" width="140" height="140"/></g></svg>
+        <div class="cat-body">
+          <h3>Black Foot Ronin Vol. Two</h3>
+          <p class="cat-state">3 tracks · 10:07 · Place</p>
+          <ul class="cat-tracks">
+            <li>
+              <div class="cat-row"><span class="cat-t">midnight</span><span class="cat-dur">3:33</span><button class="pick cat-session" type="button" data-track="midnight">▶ Session</button><a class="cat-own" href="https://lgda-technologies.base44.app" target="_blank" rel="noopener">Own $5.99</a></div>
+              <div class="cat-ev">140.5 ms · 4 valid sessions</div>
+            </li>
+            <li>
+              <div class="cat-row"><span class="cat-t">the-southside</span><span class="cat-dur">3:08</span><button class="pick cat-session" type="button" data-track="the-southside">▶ Session</button><a class="cat-own" href="https://lgda-technologies.base44.app" target="_blank" rel="noopener">Own $5.99</a></div>
+              <div class="cat-ev">No sessions yet</div>
+            </li>
+            <li>
+              <div class="cat-row"><span class="cat-t">innocence</span><span class="cat-dur">3:26</span><button class="pick cat-session" type="button" data-track="innocence">▶ Session</button><a class="cat-own" href="https://lgda-technologies.base44.app" target="_blank" rel="noopener">Own $5.99</a></div>
+              <div class="cat-ev">No sessions yet</div>
+            </li>
+          </ul>
+          <div class="cat-own-album"><span class="cat-price">$14.99<small>Full album</small></span><a class="cat-own" href="https://lgda-technologies.base44.app" target="_blank" rel="noopener">Own album</a></div>
+        </div>
+      </article>
+      <article class="cat-album">
+        <svg class="cat-art" viewBox="0 0 400 400" role="img" aria-label="Black Foot Ronin artwork — triangle"><rect width="400" height="400" fill="#000"/><polygon points="200,50 350,340 50,340" fill="#fff"/><polygon points="200,170 275,340 125,340" fill="#000"/></svg>
+        <div class="cat-body">
+          <h3>Black Foot Ronin</h3>
+          <p class="cat-state">3 tracks · 10:15 · Pressure</p>
+          <ul class="cat-tracks">
+            <li>
+              <div class="cat-row"><span class="cat-t">noir</span><span class="cat-dur">4:21</span><button class="pick cat-session" type="button" data-track="noir">▶ Session</button><a class="cat-own" href="https://lgda-technologies.base44.app" target="_blank" rel="noopener">Own $5.99</a></div>
+              <div class="cat-ev">No sessions yet</div>
+            </li>
+            <li>
+              <div class="cat-row"><span class="cat-t">done-told-y-all</span><span class="cat-dur">2:21</span><button class="pick cat-session" type="button" data-track="done-told-y-all">▶ Session</button><a class="cat-own" href="https://lgda-technologies.base44.app" target="_blank" rel="noopener">Own $5.99</a></div>
+              <div class="cat-ev">No sessions yet</div>
+            </li>
+            <li>
+              <div class="cat-row"><span class="cat-t">i-did-it</span><span class="cat-dur">3:33</span><button class="pick cat-session" type="button" data-track="i-did-it">▶ Session</button><a class="cat-own" href="https://lgda-technologies.base44.app" target="_blank" rel="noopener">Own $5.99</a></div>
+              <div class="cat-ev">No sessions yet</div>
+            </li>
+          </ul>
+          <div class="cat-own-album"><span class="cat-price">$14.99<small>Full album</small></span><a class="cat-own" href="https://lgda-technologies.base44.app" target="_blank" rel="noopener">Own album</a></div>
+        </div>
+      </article>
+      <article class="cat-album">
+        <svg class="cat-art" viewBox="0 0 400 400" role="img" aria-label="In The Desert artwork — slash"><rect width="400" height="400" fill="#fff"/><g stroke="#000" stroke-width="22"><line x1="60" y1="340" x2="340" y2="60"/><line x1="60" y1="280" x2="280" y2="60" stroke-width="10"/><line x1="120" y1="340" x2="340" y2="120" stroke-width="10"/></g></svg>
+        <div class="cat-body">
+          <h3>In The Desert</h3>
+          <p class="cat-state">3 tracks · 6:11 · Pressure</p>
+          <ul class="cat-tracks">
+            <li>
+              <div class="cat-row"><span class="cat-t">tokyo</span><span class="cat-dur">1:55</span><button class="pick cat-session" type="button" data-track="tokyo">▶ Session</button><a class="cat-own" href="https://lgda-technologies.base44.app" target="_blank" rel="noopener">Own $5.99</a></div>
+              <div class="cat-ev">No sessions yet</div>
+            </li>
+            <li>
+              <div class="cat-row"><span class="cat-t">yellow-italy</span><span class="cat-dur">2:13</span><button class="pick cat-session" type="button" data-track="yellow-italy">▶ Session</button><a class="cat-own" href="https://lgda-technologies.base44.app" target="_blank" rel="noopener">Own $5.99</a></div>
+              <div class="cat-ev">No sessions yet</div>
+            </li>
+            <li>
+              <div class="cat-row"><span class="cat-t">31-wings</span><span class="cat-dur">2:03</span><button class="pick cat-session" type="button" data-track="31-wings">▶ Session</button><a class="cat-own" href="https://lgda-technologies.base44.app" target="_blank" rel="noopener">Own $5.99</a></div>
+              <div class="cat-ev">No sessions yet</div>
+            </li>
+          </ul>
+          <div class="cat-own-album"><span class="cat-price">$14.99<small>Full album</small></span><a class="cat-own" href="https://lgda-technologies.base44.app" target="_blank" rel="noopener">Own album</a></div>
+        </div>
+      </article>
+      <article class="cat-album">
+        <svg class="cat-art" viewBox="0 0 400 400" role="img" aria-label="75 Maryvale's artwork — broken circle"><rect width="400" height="400" fill="#fff"/><circle cx="200" cy="200" r="130" fill="none" stroke="#000" stroke-width="24"/><rect x="190" y="40" width="20" height="120" fill="#fff"/><circle cx="200" cy="200" r="52" fill="#000"/></svg>
+        <div class="cat-body">
+          <h3>75 Maryvale&rsquo;s</h3>
+          <p class="cat-state">3 tracks · 7:43 · Loss → Rebirth</p>
+          <ul class="cat-tracks">
+            <li>
+              <div class="cat-row"><span class="cat-t">grand-entrance</span><span class="cat-dur">1:32</span><button class="pick cat-session" type="button" data-track="grand-entrance">▶ Session</button><a class="cat-own" href="https://lgda-technologies.base44.app" target="_blank" rel="noopener">Own $5.99</a></div>
+              <div class="cat-ev">313.1 ms · 3 sessions</div>
+            </li>
+            <li>
+              <div class="cat-row"><span class="cat-t">stone-mountain</span><span class="cat-dur">2:41</span><button class="pick cat-session" type="button" data-track="stone-mountain">▶ Session</button><a class="cat-own" href="https://lgda-technologies.base44.app" target="_blank" rel="noopener">Own $5.99</a></div>
+              <div class="cat-ev">No sessions yet</div>
+            </li>
+            <li>
+              <div class="cat-row"><span class="cat-t">osoeastlakepark</span><span class="cat-dur">3:30</span><button class="pick cat-session" type="button" data-track="osoeastlakepark">▶ Session</button><a class="cat-own" href="https://lgda-technologies.base44.app" target="_blank" rel="noopener">Own $5.99</a></div>
+              <div class="cat-ev">No sessions yet</div>
+            </li>
+          </ul>
+          <div class="cat-own-album"><span class="cat-price">$14.99<small>Full album</small></span><a class="cat-own" href="https://lgda-technologies.base44.app" target="_blank" rel="noopener">Own album</a></div>
+        </div>
+      </article>
+      <article class="cat-album">
+        <svg class="cat-art" viewBox="0 0 400 400" role="img" aria-label="Porter Ave artwork — chevron"><rect width="400" height="400" fill="#000"/><g fill="none" stroke="#fff" stroke-width="26"><polyline points="80,280 200,140 320,280"/><polyline points="80,340 200,200 320,340" stroke-width="12"/></g></svg>
+        <div class="cat-body">
+          <h3>Porter Ave</h3>
+          <p class="cat-state">3 tracks · 10:11 · Rebirth</p>
+          <ul class="cat-tracks">
+            <li>
+              <div class="cat-row"><span class="cat-t">blue-beamer</span><span class="cat-dur">2:32</span><button class="pick cat-session" type="button" data-track="blue-beamer">▶ Session</button><a class="cat-own" href="https://lgda-technologies.base44.app" target="_blank" rel="noopener">Own $5.99</a></div>
+              <div class="cat-ev">No sessions yet</div>
+            </li>
+            <li>
+              <div class="cat-row"><span class="cat-t">higher-ground</span><span class="cat-dur">3:20</span><button class="pick cat-session" type="button" data-track="higher-ground">▶ Session</button><a class="cat-own" href="https://lgda-technologies.base44.app" target="_blank" rel="noopener">Own $5.99</a></div>
+              <div class="cat-ev">520.8 ms · 9 sessions</div>
+            </li>
+            <li>
+              <div class="cat-row"><span class="cat-t">tripper</span><span class="cat-dur">4:19</span><button class="pick cat-session" type="button" data-track="tripper">▶ Session</button><a class="cat-own" href="https://lgda-technologies.base44.app" target="_blank" rel="noopener">Own $5.99</a></div>
+              <div class="cat-ev">No sessions yet</div>
+            </li>
+          </ul>
+          <div class="cat-own-album"><span class="cat-price">$14.99<small>Full album</small></span><a class="cat-own" href="https://lgda-technologies.base44.app" target="_blank" rel="noopener">Own album</a></div>
+        </div>
+      </article>
+      <article class="cat-album">
+        <svg class="cat-art" viewBox="0 0 400 400" role="img" aria-label="From Darkness Came Dust artwork — scattered points"><rect width="400" height="400" fill="#fff"/><g fill="#000"><circle cx="200" cy="200" r="26"/><circle cx="120" cy="120" r="10"/><circle cx="290" cy="110" r="14"/><circle cx="310" cy="250" r="10"/><circle cx="90" cy="280" r="14"/><circle cx="160" cy="300" r="8"/><circle cx="260" cy="310" r="8"/><circle cx="200" cy="90" r="8"/><circle cx="90" cy="190" r="8"/><circle cx="320" cy="180" r="8"/></g></svg>
+        <div class="cat-body">
+          <h3>From Darkness Came Dust</h3>
+          <p class="cat-state">3 tracks · 8:22 · Rebirth</p>
+          <ul class="cat-tracks">
+            <li>
+              <div class="cat-row"><span class="cat-t">wont-shake</span><span class="cat-dur">1:46</span><button class="pick cat-session" type="button" data-track="wont-shake">▶ Session</button><a class="cat-own" href="https://lgda-technologies.base44.app" target="_blank" rel="noopener">Own $5.99</a></div>
+              <div class="cat-ev">Bundled file</div>
+            </li>
+            <li>
+              <div class="cat-row"><span class="cat-t">out-the-window</span><span class="cat-dur">3:06</span><button class="pick cat-session" type="button" data-track="out-the-window">▶ Session</button><a class="cat-own" href="https://lgda-technologies.base44.app" target="_blank" rel="noopener">Own $5.99</a></div>
+              <div class="cat-ev">Bundled file</div>
+            </li>
+            <li>
+              <div class="cat-row"><span class="cat-t">the-antidote</span><span class="cat-dur">3:30</span><button class="pick cat-session" type="button" data-track="the-antidote">▶ Session</button><a class="cat-own" href="https://lgda-technologies.base44.app" target="_blank" rel="noopener">Own $5.99</a></div>
+              <div class="cat-ev">Bundled file</div>
+            </li>
+          </ul>
+          <div class="cat-own-album"><span class="cat-price">$14.99<small>Full album</small></span><a class="cat-own" href="https://lgda-technologies.base44.app" target="_blank" rel="noopener">Own album</a></div>
+        </div>
+      </article>
+      <article class="cat-album">
+        <svg class="cat-art" viewBox="0 0 400 400" role="img" aria-label="The Golden Child artwork — diamond"><rect width="400" height="400" fill="#fff"/><polygon points="200,40 340,200 200,360 60,200" fill="#000"/><polygon points="200,120 270,200 200,280 130,200" fill="#fff"/></svg>
+        <div class="cat-body">
+          <h3>The Golden Child</h3>
+          <p class="cat-state">3 tracks · 7:16 · Ownership</p>
+          <ul class="cat-tracks">
+            <li>
+              <div class="cat-row"><span class="cat-t">the-golden-child</span><span class="cat-dur">1:49</span><button class="pick cat-session" type="button" data-track="the-golden-child">▶ Session</button><a class="cat-own" href="https://lgda-technologies.base44.app" target="_blank" rel="noopener">Own $5.99</a></div>
+              <div class="cat-ev">429.8 ms · 6 sessions</div>
+            </li>
+            <li>
+              <div class="cat-row"><span class="cat-t">been-with-us</span><span class="cat-dur">2:46</span><button class="pick cat-session" type="button" data-track="been-with-us">▶ Session</button><a class="cat-own" href="https://lgda-technologies.base44.app" target="_blank" rel="noopener">Own $5.99</a></div>
+              <div class="cat-ev">371.7 ms · 1 session</div>
+            </li>
+            <li>
+              <div class="cat-row"><span class="cat-t">no-conversation</span><span class="cat-dur">2:41</span><button class="pick cat-session" type="button" data-track="no-conversation">▶ Session</button><a class="cat-own" href="https://lgda-technologies.base44.app" target="_blank" rel="noopener">Own $5.99</a></div>
+              <div class="cat-ev">No sessions yet</div>
+            </li>
+          </ul>
+          <div class="cat-own-album"><span class="cat-price">$14.99<small>Full album</small></span><a class="cat-own" href="https://lgda-technologies.base44.app" target="_blank" rel="noopener">Own album</a></div>
+        </div>
+      </article>
+      <article class="cat-album">
+        <svg class="cat-art" viewBox="0 0 400 400" role="img" aria-label="Bungaloo Blue artwork — rings"><rect width="400" height="400" fill="#000"/><g fill="none" stroke="#fff"><circle cx="200" cy="200" r="140" stroke-width="20"/><circle cx="200" cy="200" r="90" stroke-width="14"/><circle cx="200" cy="200" r="40" stroke-width="10"/></g></svg>
+        <div class="cat-body">
+          <h3>Bungaloo Blue</h3>
+          <p class="cat-state">3 tracks · 8:13 · Ownership</p>
+          <ul class="cat-tracks">
+            <li>
+              <div class="cat-row"><span class="cat-t">black-summer</span><span class="cat-dur">2:48</span><button class="pick cat-session" type="button" data-track="black-summer">▶ Session</button><a class="cat-own" href="https://lgda-technologies.base44.app" target="_blank" rel="noopener">Own $5.99</a></div>
+              <div class="cat-ev">391.7 ms · 1 session</div>
+            </li>
+            <li>
+              <div class="cat-row"><span class="cat-t">who</span><span class="cat-dur">3:07</span><button class="pick cat-session" type="button" data-track="who">▶ Session</button><a class="cat-own" href="https://lgda-technologies.base44.app" target="_blank" rel="noopener">Own $5.99</a></div>
+              <div class="cat-ev">No sessions yet</div>
+            </li>
+            <li>
+              <div class="cat-row"><span class="cat-t">red-light</span><span class="cat-dur">2:18</span><button class="pick cat-session" type="button" data-track="red-light">▶ Session</button><a class="cat-own" href="https://lgda-technologies.base44.app" target="_blank" rel="noopener">Own $5.99</a></div>
+              <div class="cat-ev">No sessions yet</div>
+            </li>
+          </ul>
+          <div class="cat-own-album"><span class="cat-price">$14.99<small>Full album</small></span><a class="cat-own" href="https://lgda-technologies.base44.app" target="_blank" rel="noopener">Own album</a></div>
+        </div>
+      </article>
+      <article class="cat-album">
+        <svg class="cat-art" viewBox="0 0 400 400" role="img" aria-label="Bungaloo Blue Vol. Two artwork — burst"><rect width="400" height="400" fill="#fff"/><g stroke="#000" stroke-width="14"><line x1="200" y1="40" x2="200" y2="130"/><line x1="200" y1="270" x2="200" y2="360"/><line x1="40" y1="200" x2="130" y2="200"/><line x1="270" y1="200" x2="360" y2="200"/><line x1="87" y1="87" x2="150" y2="150"/><line x1="250" y1="250" x2="313" y2="313"/><line x1="313" y1="87" x2="250" y2="150"/><line x1="150" y1="250" x2="87" y2="313"/></g><circle cx="200" cy="200" r="34" fill="#000"/></svg>
+        <div class="cat-body">
+          <h3>Bungaloo Blue Vol. Two</h3>
+          <p class="cat-state">3 tracks · 10:11 · Payoff</p>
+          <ul class="cat-tracks">
+            <li>
+              <div class="cat-row"><span class="cat-t">one-of-us</span><span class="cat-dur">2:39</span><button class="pick cat-session" type="button" data-track="one-of-us">▶ Session</button><a class="cat-own" href="https://lgda-technologies.base44.app" target="_blank" rel="noopener">Own $5.99</a></div>
+              <div class="cat-ev">No sessions yet</div>
+            </li>
+            <li>
+              <div class="cat-row"><span class="cat-t">toothpick</span><span class="cat-dur">3:37</span><button class="pick cat-session" type="button" data-track="toothpick">▶ Session</button><a class="cat-own" href="https://lgda-technologies.base44.app" target="_blank" rel="noopener">Own $5.99</a></div>
+              <div class="cat-ev">No sessions yet</div>
+            </li>
+            <li>
+              <div class="cat-row"><span class="cat-t">pay-off</span><span class="cat-dur">3:55</span><button class="pick cat-session" type="button" data-track="pay-off">▶ Session</button><a class="cat-own" href="https://lgda-technologies.base44.app" target="_blank" rel="noopener">Own $5.99</a></div>
+              <div class="cat-ev">No sessions yet</div>
+            </li>
+          </ul>
+          <div class="cat-own-album"><span class="cat-price">$14.99<small>Full album</small></span><a class="cat-own" href="https://lgda-technologies.base44.app" target="_blank" rel="noopener">Own album</a></div>
+        </div>
+      </article>
+    </div>
+    <p class="hint" style="margin-top:14px"><strong>Start here:</strong> the-southside, noir, the-antidote, osoeastlakepark, grand-entrance, pay-off. <strong>Quiet sessions, fewest words:</strong> midnight, out-the-window, red-light.</p>
+    <div class="cat-prices">
+      <div><h3>Track</h3><b>$5.99</b><span>One track. Your file, your sessions.</span></div>
+      <div><h3>Album</h3><b>$14.99</b><span>Three tracks. Your files, your sessions.</span></div>
+      <div><h3>Agent play</h3><b>$10.00</b><span>Direct to agent. One play, one track, paid wallet to wallet — no platform, no cut.</span></div>
+    </div>
+    <p class="hint">Single-buyer license. Keep and play the MP3 in your own sessions. No resale, no sharing, no redistribution, no remixing, no commercial use, no model training. Your signed receipt is proof of license.</p>
+    <p class="hint">Agents pay $10.00 per play via x402 on Base mainnet at the <a href="https://lgda-music.fly.dev">LGDA node</a>. The $10.00 price lands with the next node deploy — a two-line price change, no new version. Until that deploy, the node still charges $0.05.</p>
+    <p class="hint">Checkout runs in the Vault. Per-track Vault links are the one gap left: the Vault opens at its home page today, so pick your track or album there. A per-track checkout is the next fix.</p>
+    <div class="cat-proof">
+      <h3>No listener sessions yet.</h3>
+      <p>The listener door is open. Run one measured session and report your receipt — that is how this section gets its first entry.</p>
+      <div class="cat-proof-btns"><button class="btn btn-primary" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">Run a session</button><a class="btn btn-ghost" href="https://thecolony.ai/post/be1bd464-aa8d-47b3-8b2c-e62409ad2c01" target="_blank" rel="noopener">See the listener invite</a></div>
     </div>
   </section>
-
-  <section class="block" aria-label="Live instrument">
+<section class="block" aria-label="Live instrument">
     <h2>Live instrument</h2>
     <p class="hint">The session as an instrument reads it — pulse, trends, state, and the quality gates, all from the live signal. Nothing here is drawn until the signal is real.</p>
     <div class="viz-grid">
@@ -727,6 +927,18 @@ document.querySelectorAll(".pick").forEach(function(btn){
     $("customName").textContent = "";
     if (customURL){ URL.revokeObjectURL(customURL); customURL = null; customName = ""; }
     reflectSelection();
+  });
+});
+/* Catalog Session buttons: .pick above already selected the track.
+   Lock Manual mode so the room plays exactly this track, then start the
+   loop if the room is idle (startBtn is disabled in cohort mode until
+   consent, so a click there safely does nothing). If a session is already
+   running, just bring the stage into view. */
+document.querySelectorAll(".cat-session").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    if (adaptiveMode){ $("manualToggle").click(); }
+    if (S.phase === "idle"){ window.scrollTo({top:0, behavior:"smooth"}); $("startBtn").click(); }
+    else { document.querySelector(".stage").scrollIntoView({behavior:"smooth"}); }
   });
 });
 $("fileInput").addEventListener("change", function(e){
