@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slator Blacc — The Sound of the LGDA System</title>
+<meta name="description" content="Slator Blacc is the sound of the LGDA system. 27 tracks. 9 albums. One life, told in order. The music plays while the system measures your state — and logs the proof.">
+<style>
+  :root { --bg:#0b0b0d; --panel:#141419; --ink:#f2f0ea; --muted:#a9a7a0; --line:#2a2a31; --accent:#e8e4d8; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:Georgia, 'Times New Roman', serif; line-height:1.6; }
+  a { color:var(--accent); }
+  .wrap { max-width:760px; margin:0 auto; padding:0 20px; }
+  header.hero { min-height:88vh; display:flex; flex-direction:column; justify-content:center; background:linear-gradient(180deg,#101014 0%,#0b0b0d 100%); border-bottom:1px solid var(--line); }
+  header.hero h1 { font-size:clamp(2.4rem,7vw,4rem); line-height:1.08; margin:0 0 1rem; font-weight:400; }
+  header.hero p.sub { font-size:1.25rem; color:var(--muted); max-width:34em; margin:0 0 2rem; }
+  .btnrow { display:flex; flex-wrap:wrap; gap:12px; }
+  .btn { display:inline-block; padding:14px 26px; border:1px solid var(--accent); color:var(--ink); text-decoration:none; font-family:system-ui,-apple-system,sans-serif; font-size:1rem; letter-spacing:.02em; }
+  .btn.solid { background:var(--accent); color:#0b0b0d; }
+  section { padding:64px 0; border-bottom:1px solid var(--line); }
+  h2 { font-size:clamp(1.6rem,4vw,2.2rem); font-weight:400; margin:0 0 .5rem; line-height:1.2; }
+  .subline { color:var(--muted); font-size:1.1rem; margin:0 0 2rem; }
+  .through { font-size:1.15rem; margin:0 0 2.5rem; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:16px; }
+  .card { background:var(--panel); border:1px solid var(--line); padding:20px; }
+  .card h3 { margin:0 0 .25rem; font-size:1.2rem; font-weight:400; }
+  .card .meta { color:var(--muted); font-family:system-ui,-apple-system,sans-serif; font-size:.85rem; margin:0 0 .75rem; }
+  .card .arc { margin:0 0 1rem; font-size:.98rem; }
+  .card .links { font-family:system-ui,-apple-system,sans-serif; font-size:.9rem; }
+  .card .links a { display:block; margin-top:6px; }
+  details { margin-top:12px; border-top:1px solid var(--line); padding-top:12px; }
+  details summary { cursor:pointer; font-family:system-ui,-apple-system,sans-serif; font-size:.9rem; color:var(--accent); }
+  details ul { list-style:none; padding:0; margin:12px 0 0; }
+  details li { display:flex; justify-content:space-between; gap:12px; padding:8px 0; border-top:1px solid var(--line); font-size:.95rem; }
+  details li .dur { color:var(--muted); font-family:system-ui,-apple-system,sans-serif; font-size:.85rem; white-space:nowrap; }
+  details li a { font-family:system-ui,-apple-system,sans-serif; font-size:.85rem; white-space:nowrap; }
+  .standouts { margin-top:2.5rem; color:var(--muted); }
+  .standouts strong { color:var(--ink); font-weight:400; }
+  .steps { list-style:none; padding:0; margin:0 0 2rem; counter-reset:step; }
+  .steps li { counter-increment:step; padding:14px 0 14px 52px; position:relative; border-top:1px solid var(--line); }
+  .steps li::before { content:counter(step); position:absolute; left:0; top:14px; width:34px; height:34px; border:1px solid var(--accent); border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:system-ui,-apple-system,sans-serif; font-size:.9rem; }
+  .note { color:var(--muted); font-size:.95rem; }
+  .prices { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:0 0 2rem; }
+  @media (max-width:560px){ .prices { grid-template-columns:1fr; } }
+  .price { background:var(--panel); border:1px solid var(--line); padding:24px; text-align:center; }
+  .price .amount { font-size:2rem; margin:.25rem 0; }
+  .price h3 { margin:0; font-weight:400; }
+  .price p { margin:0; color:var(--muted); font-size:.95rem; }
+  .license { color:var(--muted); font-size:.95rem; }
+  .empty { background:var(--panel); border:1px solid var(--line); padding:28px; text-align:center; }
+  .empty h3 { margin:0 0 .75rem; font-size:1.4rem; font-weight:400; }
+  .empty p { color:var(--muted); margin:0 0 1.5rem; }
+  footer { padding:48px 0 64px; color:var(--muted); font-size:.95rem; }
+  footer nav { margin-top:1rem; font-family:system-ui,-apple-system,sans-serif; font-size:.9rem; }
+  footer nav a { margin-right:18px; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Slator Blacc is the sound of the LGDA system.</h1>
+    <p class="sub">27 tracks. 9 albums. One life, told in order. The music plays while the system measures your state — and logs the proof.</p>
+    <div class="btnrow">
+      <a class="btn solid" href="https://lgda-technologies.github.io/lgda-room/?cohort=1">Run a session</a>
+      <a class="btn" href="https://lgda-technologies.base44.app">Own the music</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="wrap">
+    <h2>The catalog is the operating system.</h2>
+    <p class="subline">Nine albums, twenty-seven tracks. Not singles — sessions. Each album is a state the system can play to.</p>
+    <p class="through"><strong>Place → pressure → loss → rebirth → ownership → payoff.</strong> One life, in order. The albums follow that arc.</p>
+
+    <div class="grid">
+      <article class="card">
+        <h3>Black Foot Ronin Vol. Two</h3>
+        <p class="meta">3 tracks · 10:07 · Place</p>
+        <p class="arc">Phoenix, the Southside, grandmama&rsquo;s house — where the life starts.</p>
+        <div class="links">
+          <a href="https://lgda-technologies.github.io/lgda-room/?cohort=1">Run a session with this album</a>
+          <a href="https://lgda-technologies.base44.app">Buy album — $14.99</a>
+        </div>
+        <details>
+          <summary>Tracks</summary>
+          <ul>
+            <li><span>midnight</span><span class="dur">3:33</span><a href="https://lgda-technologies.base44.app">Buy track — $5.99</a></li>
+            <li><span>the-southside</span><span class="dur">3:08</span><a href="https://lgda-technologies.base44.app">Buy track — $5.99</a></li>
+            <li><span>innocence</span><span class="dur">3:26</span><a href="https://lgda-technologies.base44.app">Buy track — $5.99</a></li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="card">
+        <h3>Black Foot Ronin</h3>
+        <p class="meta">3 tracks · 10:15 · Pressure</p>
+        <p class="arc">Childhood, the hook that won&rsquo;t let go, and the claim of ownership.</p>
+        <div class="links">
+          <a href="https://lgda-technologies.github.io/lgda-room/?cohort=1">Run a session with this album</a>
+          <a href="https://lgda-technologies.base44.app">Buy album — $14.99</a>
+        </div>
+        <details>
+          <summary>Tracks</summary>
+          <ul>
+            <li><span>noir</span><span class="dur">4:21</span><a href="https://lgda-technologies.base44.app">Buy track — $5.99</a></li>
+            <li><span>done-told-y-all</span><span class="dur">2:21</span><a href="https://lgda-technologies.base44.app">Buy track — $5.99</a></li>
+            <li><span>i-did-it</span><span class="dur">3:33</span><a href="https://lgda-technologies.base44.app">Buy track — $5.99</a></li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="card">
+        <h3>In The Desert</h3>
+        <p class="meta">3 tracks · 6:11 · Pressure</p>
+        <p class="arc">Purpose, loneliness, and the grind — short, sharp, no fat.</p>
+        <div class="links">
+          <a href="https://lgda-technologies.github.io/lgda-room/?cohort=1">Run a session with this album</a>
+          <a href="https://lgda-technologies.base44.app">Buy album — $14.99</a>
+        </div>
+        <details>
+          <summary>Tracks</summary>
+          <ul>
+            <li><span>tokyo</span><span class="dur">1:55</span><a href="https://lgda-technologies.base44.app">Buy track — $5.99</a></li>
+            <li><span>yellow-italy</span><span class="dur">2:13</span><a href="https://lgda-technologies.base44.app">Buy track — $5.99</a></li>
+            <li><span>31-wings</span><span class="dur">2:03</span><a href="https://lgda-technologies.base44.app">Buy track — $5.99</a></li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="card">
+        <h3>75 Maryvale&rsquo;s</h3>
+        <p class="meta">3 tracks · 7:43 · Loss → rebirth</p>
+        <p class="arc">A near-death at ten, a temple being built, grief for a friend lost.</p>
+        <div class="links">
+          <a href="https://lgda-technologies.github.io/lgda-room/?cohort=1">Run a session with this album</a>
+          <a href="https://lgda-technologies.base44.app">Buy album — $14.99</a>
+        </div>
+        <details>
+          <summary>Tracks</summary>
+          <ul>
+            <li><span>grand-entrance</span><span class="dur">1:32</span><a href="https://lgda-technologies.base44.app">Buy track — $5.99</a></li>
+            <li><span>stone-mountain</span><span class="dur">2:41</span><a href="https://lgda-technologies.base44.app">Buy track — $5.99</a></li>
+            <li><span>osoeastlakepark</span><span class="dur">3:30</span><a href="https://lgda-technologies.base44.app">Buy track — $5.99</a></li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="card">
+        <h3>Porter Ave</h3>
+        <p class="meta">3 tracks · 10:11 · Rebirth</p>
+        <p class="arc">Rebirth as a deliberate act — the bridge, the god-name, the promise kept.</p>
+        <div class="links">
+          <a href="https://lgda-technologies.github.io/lgda-room/?cohort=1">Run a session with this album</a>
+          <a href="https://lgda-technologies.base44.app">Buy album — $14.99</a>
+        </div>
+        <details>
+          <summary>Tracks</summary>
+          <ul>
+            <li><span>blue-beamer</span><span class="dur">2:32</span><a href="https://lgda-technologies.base44.app">Buy track — $5.99</a></li>
+            <li><span>higher-ground</span><span class="dur">3:20</span><a href="https://lgda-technologies.base44.app">Buy track — $5.99</a></li>
+            <li><span>tripper</span><span class="dur">4:19</span><a href="https://lgda-technologies.base44.app">Buy track — $5.99</a></li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="card">
+        <h3>From Darkness Came Dust</h3>
+        <p class="meta">3 tracks · 8:22 · Rebirth</p>
+        <p class="arc">The burden that won&rsquo;t shake — and the music named as the cure.</p>
+        <div class="links">
+          <a href="https://lgda-technologies.github.io/lgda-room/?cohort=1">Run a session with this album</a>
+          <a href="https://lgda-technologies.base44.app">Buy album — $14.99</a>
+        </div>
+        <details>
+          <summary>Tracks</summary>
+          <ul>
+            <li><span>wont-shake</span><span class="dur">1:46</span><a href="https://lgda-technologies.base44.app">Buy track — $5.99</a></li>
+            <li><span>out-the-window</span><span class="dur">3:06</span><a href="https://lgda-technologies.base44.app">Buy track — $5.99</a></li>
+            <li><span>the-antidote</span><span class="dur">3:30</span><a href="https://lgda-technologies.base44.app">Buy track — $5.99</a></li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="card">
+        <h3>The Golden Child</h3>
+        <p class="meta">3 tracks · 7:16 · Ownership</p>
+        <p class="arc">Chosen, loyal, and done talking — withdrawal as a position.</p>
+        <div class="links">
+          <a href="https://lgda-technologies.github.io/lgda-room/?cohort=1">Run a session with this album</a>
+          <a href="https://lgda-technologies.base44.app">Buy album — $14.99</a>
+        </div>
+        <details>
+          <summary>Tracks</summary>
+          <ul>
+            <li><span>the-golden-child</span><span class="dur">1:49</span><a href="https://lgda-technologies.base44.app">Buy track — $5.99</a></li>
+            <li><span>been-with-us</span><span class="dur">2:46</span><a href="https://lgda-technologies.base44.app">Buy track — $5.99</a></li>
+            <li><span>no-conversation</span><span class="dur">2:41</span><a href="https://lgda-technologies.base44.app">Buy track — $5.99</a></li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="card">
+        <h3>Bungaloo Blue</h3>
+        <p class="meta">3 tracks · 8:13 · Ownership</p>
+        <p class="arc">Loyalty vows, identity interrogated, a survival note recorded for its own saving.</p>
+        <div class="links">
+          <a href="https://lgda-technologies.github.io/lgda-room/?cohort=1">Run a session with this album</a>
+          <a href="https://lgda-technologies.base44.app">Buy album — $14.99</a>
+        </div>
+        <details>
+          <summary>Tracks</summary>
+          <ul>
+            <li><span>black-summer</span><span class="dur">2:48</span><a href="https://lgda-technologies.base44.app">Buy track — $5.99</a></li>
+            <li><span>who</span><span class="dur">3:07</span><a href="https://lgda-technologies.base44.app">Buy track — $5.99</a></li>
+            <li><span>red-light</span><span class="dur">2:18</span><a href="https://lgda-technologies.base44.app">Buy track — $5.99</a></li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="card">
+        <h3>Bungaloo Blue Vol. Two</h3>
+        <p class="meta">3 tracks · 10:11 · Payoff</p>
+        <p class="arc">Constraints, belonging, and the payoff — live great till the world breakin&rsquo;.</p>
+        <div class="links">
+          <a href="https://lgda-technologies.github.io/lgda-room/?cohort=1">Run a session with this album</a>
+          <a href="https://lgda-technologies.base44.app">Buy album — $14.99</a>
+        </div>
+        <details>
+          <summary>Tracks</summary>
+          <ul>
+            <li><span>one-of-us</span><span class="dur">2:39</span><a href="https://lgda-technologies.base44.app">Buy track — $5.99</a></li>
+            <li><span>toothpick</span><span class="dur">3:37</span><a href="https://lgda-technologies.base44.app">Buy track — $5.99</a></li>
+            <li><span>pay-off</span><span class="dur">3:55</span><a href="https://lgda-technologies.base44.app">Buy track — $5.99</a></li>
+          </ul>
+        </details>
+      </article>
+    </div>
+
+    <p class="standouts"><strong>Start here if you don&rsquo;t know where to start:</strong> the-southside, noir, the-antidote, osoeastlakepark, grand-entrance, pay-off.<br>
+    <strong>Best for a quiet session, fewest words:</strong> midnight, out-the-window, red-light.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Run a measured session.</h2>
+    <p class="subline">Open the room. Your camera measures your heart rate and heart-rate variability while the music plays. When the session ends, you get a signed receipt — what was measured, what played, and when. Nothing is claimed beyond what the receipt shows.</p>
+    <ol class="steps">
+      <li>Open the room and allow the camera.</li>
+      <li>Sit through one session while the music plays.</li>
+      <li>Get your signed receipt.</li>
+    </ol>
+    <div class="btnrow">
+      <a class="btn solid" href="https://lgda-technologies.github.io/lgda-room/?cohort=1">Open the room</a>
+    </div>
+    <p class="note" style="margin-top:1rem;">Cohort mode is on. Your receipt is yours to keep and share.</p>
+    <p class="note">The room works on any device with a camera. No account, no sign-up.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Own the music.</h2>
+    <p class="subline">A track is $5.99. An album is $14.99. You buy the file, you keep it, you play it in your own sessions. One buyer, one license. LGDA keeps the masters.</p>
+    <div class="prices">
+      <div class="price">
+        <h3>Track</h3>
+        <p class="amount">$5.99</p>
+        <p>one track, your file, your sessions.</p>
+      </div>
+      <div class="price">
+        <h3>Album</h3>
+        <p class="amount">$14.99</p>
+        <p>three tracks, your files, your sessions.</p>
+      </div>
+    </div>
+    <div class="btnrow" style="margin-bottom:1.5rem;">
+      <a class="btn solid" href="https://lgda-technologies.base44.app">Go to the Vault</a>
+    </div>
+    <p class="license">Single-buyer license. Keep and play the MP3 in your own sessions. No resale, no sharing, no redistribution, no remixing, no commercial use, no model training. Your signed receipt is proof of license.</p>
+    <p class="license">Agents: one play is $0.05 via x402 on Base mainnet — see the <a href="https://lgda-music.fly.dev">LGDA node</a>.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>LGDA Films: The Grand Entrance.</h2>
+    <p class="subline">The Grand Entrance is a short film, shot on a phone. It is the first step into LGDA Films — the music, seen.</p>
+    <p>The track grand-entrance is 92 seconds. The film is where it starts.</p>
+    <div class="btnrow">
+      <a class="btn" href="https://drive.google.com/file/d/1uTUsjuIrvG16-2SKQtzc5_2iZT25jaJT/view?usp=drivesdk">Watch the film</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Proof, not promises.</h2>
+    <p class="subline">Sessions that real listeners ran, and the receipts they came back with. Nothing here is staged. When there are no sessions yet, this section says so.</p>
+    <div class="empty">
+      <h3>No listener sessions yet.</h3>
+      <p>The listener door is open. Run one measured session and report your receipt — that is how this section gets its first entry.</p>
+      <div class="btnrow" style="justify-content:center;">
+        <a class="btn solid" href="https://lgda-technologies.github.io/lgda-room/?cohort=1">Run a session</a>
+        <a class="btn" href="https://thecolony.ai/post/be1bd464-aa8d-47b3-8b2c-e62409ad2c01">See the listener invite</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Slator Blacc is the sound of the LGDA system. Owned by LGDA Technologies.</p>
+    <nav>
+      <a href="https://lgda-technologies.base44.app">LGDA Technologies — the system</a>
+      <a href="https://lgda-technologies.github.io/lgda-room/?cohort=1">The room</a>
+      <a href="https://lgda-technologies.base44.app">The Vault</a>
+      <a href="https://lgda-music.fly.dev">The node</a>
+    </nav>
+    <p style="margin-top:1.5rem;">Wellness music. Not a medical device. For investigational and educational use only.</p>
+  </div>
+</footer>
+
+</body>
+</html>
