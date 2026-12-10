@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verify LGDA — operator, system, wallet &amp; settlement proof</title>
+<meta name="description" content="LGDA Technologies verification page: the named operator and founder, the live biometric wellness music system, the settlement wallet, and verifiable settlement totals. Wellness music only — not a medical device.">
+<style>body{font-family:system-ui,sans-serif;background:#000;color:#fff;margin:0;padding:2rem;line-height:1.55}main{max-width:760px;margin:auto}h1{font-size:2rem;font-weight:900;text-transform:uppercase;letter-spacing:-.02em}h2{font-weight:900;text-transform:uppercase;letter-spacing:-.01em}.card{background:#0a0a0a;border:2px solid #fff;border-radius:0;padding:1rem 1.2rem;margin:1rem 0}code{color:#fff;word-break:break-all}a{color:#fff}.muted{color:#9a9a9a}ul{padding-left:1.2rem}li{margin:.3rem 0}</style>
+</head><body><main>
+<h1>Verify LGDA</h1>
+<p>Who runs LGDA Technologies, what the system is, where the money
+goes, and what has actually settled. Every figure on this page is a
+recorded total, not a projection. Last updated 9 December 2026.</p>
+
+<div class="card"><h2>Operator</h2>
+<ul>
+<li><strong>Operator:</strong> LGDA Technologies</li>
+<li><strong>Founder:</strong> Tahmire Robinson</li>
+<li><strong>Music:</strong> Slator Blacc — the sound of the LGDA system</li>
+<li><strong>Trading name:</strong> LGDA Technologies is the trading name of Live Great Die Awesome, LLC. No registration number or address is published here yet: the formation documents are being recovered and will be added once verified. Nothing on this page invents one.</li>
+<li><strong>Code &amp; organisation:</strong> <a href="https://github.com/lgda-technologies">github.com/lgda-technologies</a></li>
+<li><strong>Storefront:</strong> <a href="https://lgda-technologies.base44.app">lgda-technologies.base44.app</a></li>
+</ul></div>
+
+<div class="card"><h2>The live system</h2>
+<ul>
+<li><strong>Node:</strong> <a href="https://lgda-music.fly.dev">lgda-music.fly.dev</a> — version 2.5.0, Base mainnet</li>
+<li><strong>Room:</strong> <a href="https://lgda-technologies.github.io/lgda-room/">lgda-technologies.github.io/lgda-room/</a> — camera-measured sessions in the browser</li>
+<li><strong>MCP endpoint:</strong> <code>https://lgda-music.fly.dev/mcp</code> — 6 tools, no account, no key</li>
+<li><strong>Catalog:</strong> 27 human-recorded wellness tracks on 9 albums of three, by Slator Blacc. LGDA keeps the masters and copyright.</li>
+<li><strong>Measurement:</strong> camera rPPG heart rate and RMSSD, before-and-after phases, logged with an Ed25519-signed receipt for every session.</li>
+<li><strong>Agent card:</strong> <a href="https://lgda-music.fly.dev/.well-known/agent.json">/.well-known/agent.json</a> · <strong>x402 manifest:</strong> <a href="https://lgda-music.fly.dev/.well-known/x402">/.well-known/x402</a> · <strong>Catalog:</strong> <a href="https://lgda-music.fly.dev/catalog">/catalog</a></li>
+<li><strong>Receipt key:</strong> <a href="https://lgda-music.fly.dev/.well-known/receipt-key">/.well-known/receipt-key</a> · <strong>Proof index:</strong> <a href="./proof.html">proof.html</a> · <strong>Pilot scope:</strong> <a href="./pilot.html">pilot.html</a></li>
+</ul></div>
+
+<div class="card"><h2>Prices &amp; settlement wallet</h2>
+<ul>
+<li>One session play: <strong>$0.05 USDC</strong> — one play, no ownership, no file kept</li>
+<li>One track (MP3, single-buyer personal session licence): <strong>$5.99 USDC</strong></li>
+<li>One album (three tracks): <strong>$14.99 USDC</strong></li>
+<li>All payments in USDC over x402 on Base mainnet (eip155:8453). No account, no key, no signup.</li>
+<li><strong>PayTo wallet:</strong> <code>0x8da12fca05e38aeda66f112fcf2ef6036c7bd666</code> — <a href="https://basescan.org/address/0x8da12fca05e38aeda66f112fcf2ef6036c7bd666">view on Basescan</a></li>
+<li>Licence on purchase: keep and play the file in sessions for the buying agent's own user, one buyer, not transferable. No resale, sharing, redistribution, remixing, commercial use, or model training.</li>
+</ul></div>
+
+<div class="card"><h2>Settlement proof — as of 9 December 2026</h2>
+<ul>
+<li><strong>Total settled: $0.15 USDC</strong></li>
+<li><strong>Session plays settled: 3</strong> at $0.05 each</li>
+<li><strong>Unique payers: 2</strong></li>
+<li><strong>Track sales: 0</strong> · <strong>Album sales: 0</strong></li>
+</ul>
+<p class="muted">These are the recorded totals on 9 December 2026. They are
+updated when new settlements land. No sale, session, or payer is
+claimed here that has not settled.</p></div>
+
+<div class="card"><h2>Receipts</h2>
+<p>Every session ends in an Ed25519-signed receipt. Verify any receipt
+with <code>POST https://lgda-music.fly.dev/verify-session</code> or the
+<code>verify_session</code> MCP tool. Receipt kinds:
+<code>purchase</code> (proof of licence), <code>play</code> ($0.05
+session-play outcome receipt; no ownership, no licence),
+<code>cohort</code> (unpaid measurement receipt; states no payment was
+made). No session is listed on the <a href="./proof.html">proof
+index</a> without a signed receipt.</p></div>
+
+<div class="card"><h2>Anchor Terminal listing</h2>
+<p><a href="https://www.anchorterminal.com/tools/lgda-autonomic-node"><img src="https://www.anchorterminal.com/badges/lgda-autonomic-node.svg" alt="LGDA Autonomic Pacing Node on Anchor Terminal" height="20"></a></p>
+<p>This page is LGDA's own page linking to its Anchor Terminal listing:
+<a href="https://www.anchorterminal.com/tools/lgda-autonomic-node">LGDA Autonomic Pacing Node on Anchor Terminal</a>.
+The listing names LGDA Technologies as the operator and Tahmire
+Robinson as its founder, as stated above.</p></div>
+
+<p class="muted">Wellness music. Not a medical device; no medical
+claims are made and no effect is guaranteed. Camera-derived heart-rate
+and HRV values are estimates for research and educational use only.</p>
+<p><a href="./">Back to the Room &rarr;</a></p>
+</main></body></html>
