@@ -323,7 +323,20 @@
   .cat-proof-btns{display:flex; gap:12px; justify-content:center; flex-wrap:wrap}
   .cat-proof .btn-ghost{border:1px solid #000; color:#000; background:#fff}
   @media(max-width:900px){ .cat-grid{grid-template-columns:repeat(2,1fr)} .cat-prices{grid-template-columns:1fr} .cat-prices>div+div{border-left:0; border-top:1px solid #000} }
-  @media(max-width:560px){ .cat-grid{grid-template-columns:1fr} }
+  @media(max-width:560px){
+    .cat-grid{grid-template-columns:1fr}
+    /* Mobile catalog rows: name + duration on one line, buttons on the next — nothing clips off the right edge. */
+    .cat-body{padding:14px}
+    .cat-row{flex-wrap:wrap; row-gap:8px}
+    .cat-t{flex:1 1 auto}
+    .pick.cat-session,.cat-own{flex:1 1 40%; text-align:center; padding:10px 8px; font-size:.72rem}
+    .cat-own-album{flex-wrap:wrap}
+    .cat-own-album .cat-own{flex:1 1 100%; text-align:center; padding:12px 8px}
+  }
+  /* Never let a wide row push the page wider than the phone screen. */
+  html,body{overflow-x:hidden}
+  .cat-album{min-width:0; overflow:hidden}
+  .cat-art{max-width:100%; height:auto}
 </style>
 </head>
 <body>
