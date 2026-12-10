@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verify a receipt — LGDA Technologies</title>
+<meta name="description" content="Paste an LGDA signed receipt and check it cryptographically against the published Ed25519 key. Wellness music only — not a medical device.">
+<style>body{font-family:system-ui,sans-serif;background:#000;color:#fff;margin:0;padding:2rem;line-height:1.55}main{max-width:760px;margin:auto}h1{font-size:2rem;font-weight:900;text-transform:uppercase;letter-spacing:-.02em}h2{font-weight:900;text-transform:uppercase;letter-spacing:-.01em}.card{background:#0a0a0a;border:2px solid #fff;border-radius:0;padding:1rem 1.2rem;margin:1rem 0}code{color:#fff;word-break:break-all}a{color:#fff}.muted{color:#9a9a9a}textarea{width:100%;min-height:220px;background:#000;color:#fff;border:2px solid #fff;padding:.6rem;font-family:monospace;font-size:.85rem;box-sizing:border-box}button{background:#fff;color:#000;border:2px solid #fff;font-weight:900;text-transform:uppercase;padding:.6rem 1rem;margin:.3rem .3rem .3rem 0;cursor:pointer}button:hover{background:#000;color:#fff}.result{font-size:1.6rem;font-weight:900;text-transform:uppercase;padding:1rem;border:2px solid #fff;margin:1rem 0}.valid{background:#fff;color:#000}.invalid{background:#000;color:#fff}.warn{border:2px solid #fff;background:#1a1a1a;padding:.8rem 1rem;margin:1rem 0}.demo-label{font-weight:900;text-transform:uppercase}</style>
+</head><body><main>
+<h1>Verify a receipt</h1>
+<p>Paste a signed LGDA receipt below. This page checks it
+<strong>cryptographically</strong> in your browser against the published
+Ed25519 key — it does not just check that the JSON parses.</p>
+
+<div class="warn"><strong>What a receipt proves — and what it does not.</strong>
+Agent-play receipts attest to <strong>caller-submitted telemetry plus
+payment</strong>, not independent LGDA measurement. Only Room sessions
+are LGDA-measured. A VALID result means the receipt was signed by
+LGDA's key and has not been changed since. It does not mean the
+telemetry inside it was independently measured.</div>
+
+<div class="card"><h2>Published key</h2>
+<p id="key-status">Fetching the published key from the node&hellip;</p>
+<p><a href="https://lgda-music.fly.dev/.well-known/receipt-key">https://lgda-music.fly.dev/.well-known/receipt-key</a></p>
+<p class="muted">The key is fetched live from the node on every visit.
+It is never hard-coded into this page. Canonicalization:
+<code>json:sort_keys,compact,utf8</code>.</p></div>
+
+<div class="card"><h2>Your receipt</h2>
+<p>Paste the full signed receipt object — the JSON with
+<code>receipt</code>, <code>signature_b64</code>,
+<code>key_id</code> and <code>canonicalization</code>, exactly as the
+node returned it from <code>POST /verify-session</code>.</p>
+<textarea id="receipt-input" spellcheck="false" placeholder='{"receipt": {...}, "signature_b64": "...", "key_id": "ed25519:...", "canonicalization": "json:sort_keys,compact,utf8"}'></textarea>
+<div>
+<button id="btn-verify">Verify</button>
+<button id="btn-demo">Load demo receipt</button>
+<button id="btn-tamper">Load tampered demo</button>
+<button id="btn-clear">Clear</button>
+</div>
+<div id="result" class="result" style="display:none"></div>
+<p id="detail" class="muted"></p></div>
+
+<div class="card"><h2>Demo receipt — format example</h2>
+<p><span class="demo-label">Demo / format example — not a real session.</span>
+This receipt was signed by the node over demo values only
+(<code>session_id</code> and <code>agent_id</code>
+<code>demo-format-example</code>, track <code>midnight</code>, pre/post
+RMSSD 42.0 / 45.0 ms, no payment). No real measurement was made, no
+session happened, and no payment was made. It exists only so you can
+see the format and watch a real signature check pass.</p>
+<p id="demo-status">Demo check: waiting for the published key&hellip;</p>
+<p class="muted">Try it: load the demo receipt and press Verify — it
+should read VALID. Then load the tampered demo (one digit changed in
+the receipt) and press Verify — it must read INVALID. That is the
+whole point of the signature.</p></div>
+
+<p class="muted">Wellness music. Not a medical device; no medical
+claims are made and no effect is guaranteed. Camera-derived heart-rate
+and HRV values are estimates for research and educational use only.</p>
+<p><a href="./verify.html">&larr; Back to Verify LGDA</a> · <a href="./">Back to the Room &rarr;</a></p>
+</main>
+
+<script id="demo-receipt" type="application/json">{"receipt":{"node":"lgda-autonomic-node","version":"2.5.3","session_id":"demo-format-example","agent_id":"demo-format-example","track_ids":["midnight"],"payment_tx":null,"payment_network":null,"payment_rail":null,"started_at":null,"ended_at":null,"pre_rmssd_ms":42.0,"post_rmssd_ms":45.0,"rmssd_delta_ms":3.0,"pre_source":"rppg","post_source":"rppg","quality_gate":{"clean_seconds_min":55,"usable_beats_min":40,"agreement_max_bpm":10},"baseline_quality":{"clean_seconds":null,"usable_beats":null,"agreement_bpm":null,"pass":false,"fail_reasons":["clean_seconds_below_55","usable_beats_below_40","agreement_above_10_bpm"],"billable_clean_seconds":0},"music_quality":{"clean_seconds":null,"usable_beats":null,"agreement_bpm":null,"pass":false,"fail_reasons":["clean_seconds_below_55","usable_beats_below_40","agreement_above_10_bpm"],"billable_clean_seconds":0},"billable_clean_seconds":0,"earning_basis":"measurement completion and data quality only; no physiological effect is claimed or paid for","agent_ledger_ref":null,"receipt_kind":"play","license":"none - $0.05 session-play outcome receipt only; no ownership, no license, no file retention","issued_at":1796886013,"disclaimer":"Wellness music. Not a medical device; rPPG-derived HRV values are estimates; for research and educational use only.","next_action":{"relay":"receipt-relay-v1","steps":[{"action":"repeat_session","call":"GET https://lgda-music.fly.dev/play?track_id=midnight","price_usdc":"0.05","note":"Run another measured session; POST telemetry to /verify-session for the next signed receipt."},{"action":"prefer_track","call":"POST https://lgda-music.fly.dev/prefer","price_usdc":"0.00","note":"Liked this track? Record it with your settled play's payment_tx. One like per track; it is public and counts toward the track's most-liked ranking. Not a purchase, not a license."},{"action":"ownership_upgrade","call":"GET https://lgda-music.fly.dev/stream?track_id=midnight","price_usdc":"5.99","note":"Own the track file under the single-buyer license; the purchase receipt is the proof of license."},{"action":"cohort_invite","call":"https://lgda-technologies.github.io/lgda-room/?cohort=1","note":"Run an unpaid cohort measurement session; the cohort receipt states no payment was made."},{"action":"pilot_scope","call":"mailto:lgda.technologies31@gmail.com","note":"Request the one-page paid pilot scope for measured sessions in your environment."},{"action":"proof_index","call":"https://lgda-technologies.github.io/lgda-room/proof.html","note":"Public proof index: receipt kinds, quality gates, and aggregate counts. No session is listed without a signed receipt."}]}},"signature_b64":"SmlJdyHiha62gyTFpUyR2bGcaE3jF8hnU4IWwFx2cmLKoU0cgL+PfnUFyrjoWoqnJXX09kw+v5fTSTQo6OlOAw==","key_id":"ed25519:0bb2d9886ca58b58","canonicalization":"json:sort_keys,compact,utf8"}</script>
+
+<script>
+"use strict";
+var NODE_KEY_URL = "https://lgda-music.fly.dev/.well-known/receipt-key";
+var keyInfo = null;   // {key_id, jwk} fetched live from the node
+var cryptoKey = null; // imported WebCrypto key
+
+// ---------- JSON parser that preserves number lexemes ----------
+// The node signs Python-canonical JSON: sorted keys, compact, UTF-8.
+// Python writes 42.0 as "42.0"; a normal JS re-serialisation writes
+// "42" and the signature fails. So we parse the pasted text ourselves
+// and keep every number exactly as written, then re-emit with sorted
+// keys and compact separators. Strings are re-emitted with
+// JSON.stringify, which matches Python ensure_ascii=False for the
+// characters that appear in receipts.
+function parseJsonPreserveNumbers(text) {
+  var i = 0, n = text.length;
+  function err(msg) { throw new Error("JSON parse error at character " + i + ": " + msg); }
+  function skipWs() { while (i < n && " \t\r\n".indexOf(text[i]) !== -1) i++; }
+  function parseValue() {
+    skipWs();
+    if (i >= n) err("unexpected end of input");
+    var c = text[i];
+    if (c === "{") return parseObject();
+    if (c === "[") return parseArray();
+    if (c === '"') return parseString();
+    if (c === "t") { if (text.slice(i, i + 4) !== "true") err("bad literal"); i += 4; return true; }
+    if (c === "f") { if (text.slice(i, i + 5) !== "false") err("bad literal"); i += 5; return false; }
+    if (c === "n") { if (text.slice(i, i + 4) !== "null") err("bad literal"); i += 4; return null; }
+    return parseNumber();
+  }
+  function parseObject() {
+    i++; // {
+    var obj = {};
+    skipWs();
+    if (text[i] === "}") { i++; return obj; }
+    while (true) {
+      skipWs();
+      if (text[i] !== '"') err("expected object key");
+      var k = parseString();
+      skipWs();
+      if (text[i] !== ":") err("expected ':' after key");
+      i++;
+      obj[k] = parseValue();
+      skipWs();
+      if (text[i] === ",") { i++; continue; }
+      if (text[i] === "}") { i++; return obj; }
+      err("expected ',' or '}' in object");
+    }
+  }
+  function parseArray() {
+    i++; // [
+    var arr = [];
+    skipWs();
+    if (text[i] === "]") { i++; return arr; }
+    while (true) {
+      arr.push(parseValue());
+      skipWs();
+      if (text[i] === ",") { i++; continue; }
+      if (text[i] === "]") { i++; return arr; }
+      err("expected ',' or ']' in array");
+    }
+  }
+  function parseString() {
+    // Use the built-in decoder for one string token: find its end
+    // honouring backslash escapes, then JSON.parse that token.
+    var start = i;
+    i++; // opening quote
+    while (i < n) {
+      var c = text[i];
+      if (c === "\\") { i += 2; continue; }
+      if (c === '"') { i++; return JSON.parse(text.slice(start, i)); }
+      if (c < " ") err("unescaped control character in string");
+      i++;
+    }
+    err("unterminated string");
+  }
+  function parseNumber() {
+    var start = i;
+    if (text[i] === "-") i++;
+    if (i >= n || text[i] < "0" || text[i] > "9") err("bad number");
+    while (i < n && text[i] >= "0" && text[i] <= "9") i++;
+    if (text[i] === ".") { i++; if (i >= n || text[i] < "0" || text[i] > "9") err("bad number"); while (i < n && text[i] >= "0" && text[i] <= "9") i++; }
+    if (text[i] === "e" || text[i] === "E") { i++; if (text[i] === "+" || text[i] === "-") i++; if (i >= n || text[i] < "0" || text[i] > "9") err("bad number"); while (i < n && text[i] >= "0" && text[i] <= "9") i++; }
+    return { __num: text.slice(start, i) }; // keep the lexeme verbatim
+  }
+  var value = parseValue();
+  skipWs();
+  if (i !== n) err("trailing characters after JSON value");
+  return value;
+}
+
+function canonicalize(value) {
+  if (value === null) return "null";
+  if (value === true) return "true";
+  if (value === false) return "false";
+  if (typeof value === "string") return JSON.stringify(value);
+  if (typeof value === "object" && value.__num !== undefined) return value.__num;
+  if (Array.isArray(value)) return "[" + value.map(canonicalize).join(",") + "]";
+  var keys = Object.keys(value).sort();
+  return "{" + keys.map(function (k) { return JSON.stringify(k) + ":" + canonicalize(value[k]); }).join(",") + "}";
+}
+
+function b64decode(s) {
+  s = s.replace(/-/g, "+").replace(/_/g, "/");
+  while (s.length % 4) s += "=";
+  var bin = atob(s);
+  var bytes = new Uint8Array(bin.length);
+  for (var j = 0; j < bin.length; j++) bytes[j] = bin.charCodeAt(j);
+  return bytes;
+}
+
+function showResult(kind, title, detail) {
+  var r = document.getElementById("result");
+  r.style.display = "block";
+  r.className = "result " + (kind === "valid" ? "valid" : kind === "invalid" ? "invalid" : "");
+  r.textContent = title;
+  document.getElementById("detail").textContent = detail || "";
+}
+
+async function loadKey() {
+  var status = document.getElementById("key-status");
+  try {
+    var res = await fetch(NODE_KEY_URL, { cache: "no-store" });
+    if (!res.ok) throw new Error("node returned HTTP " + res.status);
+    var data = await res.json();
+    if (!data.key_id || !data.jwk || !data.jwk.x) throw new Error("key response is missing key_id or jwk.x");
+    keyInfo = data;
+    status.innerHTML = "Published key_id: <code>" + data.key_id + "</code> (fetched live just now).";
+    // Import for WebCrypto Ed25519 verification.
+    try {
+      cryptoKey = await crypto.subtle.importKey(
+        "jwk", { kty: "OKP", crv: "Ed25519", x: data.jwk.x },
+        { name: "Ed25519" }, false, ["verify"]);
+    } catch (e) {
+      cryptoKey = null;
+      status.innerHTML += "<br><strong>This browser cannot verify Ed25519 signatures</strong> (WebCrypto Ed25519 is not supported here). No result will be shown as valid or invalid — try a current version of Chrome, Edge or Firefox.";
+    }
+    return true;
+  } catch (e) {
+    status.innerHTML = "<strong>Could not fetch the published key:</strong> " + e.message +
+      ". Verification is unavailable until the node answers at " + NODE_KEY_URL +
+      " — this page will not guess or fall back to a stored key.";
+    return false;
+  }
+}
+
+// Verify a parsed envelope {receipt, signature_b64, key_id, ...}.
+// Returns {ok, reason}. Never returns ok:true unless the signature
+// checks out against the live-published key.
+async function verifyEnvelope(env) {
+  if (!env || typeof env !== "object" || Array.isArray(env)) return { ok: false, reason: "The pasted text is not a JSON object." };
+  if (!env.receipt || typeof env.receipt !== "object" || Array.isArray(env.receipt)) return { ok: false, reason: "Missing receipt object." };
+  if (!env.signature_b64 || typeof env.signature_b64 !== "string") return { ok: false, reason: "Missing signature_b64." };
+  if (!keyInfo) return { ok: false, reason: "The published key has not loaded, so nothing can be checked." };
+  if (env.key_id && env.key_id !== keyInfo.key_id) return { ok: false, reason: "key_id mismatch: the receipt says " + env.key_id + " but the published key is " + keyInfo.key_id + ". Not valid." };
+  if (!cryptoKey) return { ok: false, reason: "This browser cannot verify Ed25519 signatures (WebCrypto Ed25519 unsupported). No verdict given." };
+  var sig;
+  try { sig = b64decode(env.signature_b64); } catch (e) { return { ok: false, reason: "signature_b64 is not valid base64." }; }
+  var data = new TextEncoder().encode(canonicalize(env.receipt));
+  var good;
+  try { good = await crypto.subtle.verify({ name: "Ed25519" }, cryptoKey, sig, data); }
+  catch (e) { return { ok: false, reason: "Verification failed in this browser: " + e.message }; }
+  if (!good) return { ok: false, reason: "Signature does not match the receipt. The receipt was changed after signing, or was not signed by LGDA's published key." };
+  var kind = (typeof env.receipt.receipt_kind === "string") ? env.receipt.receipt_kind : "(not stated)";
+  return { ok: true, reason: "Signature matches the published key " + keyInfo.key_id + ". Receipt kind: " + kind + ". Canonicalization: " + (env.canonicalization || "json:sort_keys,compact,utf8") + "." };
+}
+
+async function verifyInput() {
+  var text = document.getElementById("receipt-input").value.trim();
+  if (!text) { showResult("invalid", "Nothing pasted", "Paste a signed receipt object first."); return; }
+  var env;
+  try { env = parseJsonPreserveNumbers(text); }
+  catch (e) { showResult("invalid", "INVALID — malformed JSON", e.message); return; }
+  var res = await verifyEnvelope(env);
+  showResult(res.ok ? "valid" : "invalid", res.ok ? "VALID" : "INVALID", res.reason);
+}
+
+async function checkDemo() {
+  var el = document.getElementById("demo-status");
+  var demoText = document.getElementById("demo-receipt").textContent.trim();
+  try {
+    var env = parseJsonPreserveNumbers(demoText);
+    var res = await verifyEnvelope(env);
+    el.textContent = res.ok
+      ? "Demo check: VALID — the embedded demo receipt verifies against the live published key in this browser."
+      : "Demo check: " + res.reason;
+  } catch (e) { el.textContent = "Demo check failed: " + e.message; }
+}
+
+document.getElementById("btn-verify").addEventListener("click", verifyInput);
+document.getElementById("btn-demo").addEventListener("click", function () {
+  document.getElementById("receipt-input").value = document.getElementById("demo-receipt").textContent.trim();
+  document.getElementById("result").style.display = "none";
+  document.getElementById("detail").textContent = "";
+});
+document.getElementById("btn-tamper").addEventListener("click", function () {
+  var t = document.getElementById("demo-receipt").textContent.trim();
+  t = t.replace('"post_rmssd_ms":45.0', '"post_rmssd_ms":46.0');
+  document.getElementById("receipt-input").value = t;
+  document.getElementById("result").style.display = "none";
+  document.getElementById("detail").textContent = "Tampered copy: post_rmssd_ms changed 45.0 → 46.0. Press Verify — it must read INVALID.";
+});
+document.getElementById("btn-clear").addEventListener("click", function () {
+  document.getElementById("receipt-input").value = "";
+  document.getElementById("result").style.display = "none";
+  document.getElementById("detail").textContent = "";
+});
+
+loadKey().then(function (ok) { if (ok) checkDemo(); });
+</script>
+</body></html>

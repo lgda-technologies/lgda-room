@@ -22,7 +22,7 @@ recorded total, not a projection. Last updated 9 December 2026.</p>
 
 <div class="card"><h2>The live system</h2>
 <ul>
-<li><strong>Node:</strong> <a href="https://lgda-music.fly.dev">lgda-music.fly.dev</a> — version 2.5.0, Base mainnet</li>
+<li><strong>Node:</strong> <a href="https://lgda-music.fly.dev">lgda-music.fly.dev</a> — version 2.5.3, Base mainnet</li>
 <li><strong>Room:</strong> <a href="https://lgda-technologies.github.io/lgda-room/">lgda-technologies.github.io/lgda-room/</a> — camera-measured sessions in the browser</li>
 <li><strong>MCP endpoint:</strong> <code>https://lgda-music.fly.dev/mcp</code> — 6 tools, no account, no key</li>
 <li><strong>Catalog:</strong> 27 human-recorded wellness tracks on 9 albums of three, by Slator Blacc. LGDA keeps the masters and copyright.</li>
@@ -55,7 +55,9 @@ claimed here that has not settled.</p></div>
 <div class="card"><h2>Receipts</h2>
 <p>Every session ends in an Ed25519-signed receipt. Verify any receipt
 with <code>POST https://lgda-music.fly.dev/verify-session</code> or the
-<code>verify_session</code> MCP tool. Receipt kinds:
+<code>verify_session</code> MCP tool. Check any receipt yourself, in
+your browser, against the published key: <a href="./verify-receipt.html">verify-receipt.html</a>.
+Receipt kinds:
 <code>purchase</code> (proof of licence), <code>play</code> ($0.05
 session-play outcome receipt; no ownership, no licence),
 <code>cohort</code> (unpaid measurement receipt; states no payment was
